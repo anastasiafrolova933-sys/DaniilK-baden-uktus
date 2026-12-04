@@ -11,7 +11,7 @@
   // Сервер чата (cloudflared URL). Меняется при перезапуске тоннеля.
   const SERVER_URL_KEY = 'baden_chat_server_url';
   // Дефолтный URL — заменим при первом запуске тоннеля и встроим в HTML
-  const DEFAULT_SERVER = 'https://inspector-ira-achievements-communication.trycloudflare.com';
+  const DEFAULT_SERVER = 'https://lawsuit-luis-knock-concerts.trycloudflare.com';
 
   function getServerUrl() {
     // 1. data-server атрибут скрипта (если задан вручную)
