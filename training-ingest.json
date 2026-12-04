@@ -1,5 +1,5 @@
 {
-    "url":  "https://quantities-right-usage-greensboro.trycloudflare.com/ingest",
-    "updated":  "2026-11-27T16:12:38+03:00",
+    "url":  "https://stones-bones-medical-driver.trycloudflare.com/ingest",
+    "updated":  "2026-12-04T03:57:23+03:00",
     "note":  "Training collector ingest endpoint (dynamic cloudflared). Fetch with short cache."
 }
