@@ -77,6 +77,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:0 0 
 .kpi-card .pct-badge.ok{background:var(--green-dim);color:var(--green)}
 .kpi-card .pct-badge.warn{background:rgba(245,158,11,.15);color:var(--orange)}
 .kpi-card .pct-badge.bad{background:var(--red-dim);color:var(--red)}
+.kpi-card .pct-badge .plan-result{white-space:nowrap}
+.kpi-card .pct-badge .fact-date{color:var(--text);font-weight:500}
 .kpi-card .row2{font-size:11px;color:var(--text-dim);line-height:1.9}
 .kpi-card .row2 span{color:var(--text);font-weight:600}
 .kpi-card .progress{height:3px;background:var(--bg2);border-radius:2px;margin-top:8px;overflow:hidden}
@@ -384,6 +386,18 @@ function getMonthView(ym){
 function renderKPI(){
   var view = getMonthView(activeMonthKey()); if(!view||!view.depts)return;
   var depts = view.depts;
+  // Дата сборки и последний день с фактом могут отличаться.
+  var snapshot=(SALES_SUMMARY.genDate||'').slice(0,10);
+  var snapshotKey=_dkey(snapshot);
+  var thisMonth=snapshotKey && view.ym===snapshot.slice(6)+'-'+snapshot.slice(3,5);
+  var lastFact='';
+  if(thisMonth && ACTIVE_LOC!=='total'){
+    var days=(SALES_DAILY_HISTORY && SALES_DAILY_HISTORY[view.ym]) || view.daily || [];
+    days.forEach(function(day){
+      var date=_dkey(day.date);
+      if((day.fact || day.guests) && date<=snapshotKey && date>_dkey(lastFact))lastFact=day.date;
+    });
+  }
   var html='';
   DEPT_ORDER.forEach(function(k){
     var d=depts[k]; if(!d)return;
@@ -395,7 +409,16 @@ function renderKPI(){
     html+='<div class="kpi-card'+(isTotal?' total-card':'')+'">';
     html+='<div class="dept">'+DEPT_EMOJI[k]+' '+DEPT_LABEL[k]+'</div>';
     html+='<div class="fact-val '+( p>=100?'pos':p>=80?'':'neg')+'">'+factFmt+'</div>';
-    html+='<div class="pct-badge '+cls+'">'+p+'% от плана</div>';
+    if(thisMonth && (isTotal || k==='THERMAL' || k==='HOTEL') && d.plan>0 && Number.isFinite(d.fact)){
+      // Тот же факт, что в карточке, относительно плана за весь месяц.
+      var monthly=100*d.fact/d.plan;
+      var value=monthly.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+      var hint='Отчёт на '+snapshot+'. Факт '+fmt(d.fact)+' ₽ / план месяца '+fmt(d.plan)+' ₽';
+      var asOf=lastFact?' <span class="fact-date">на '+lastFact.slice(0,5)+'</span>':'';
+      html+='<span class="pct-badge '+cl(monthly,100,80)+'" title="'+hint+'">% выполнения плана <span class="plan-result"><strong>'+value+'</strong>'+asOf+'</span></span>';
+    }else{
+      html+='<div class="pct-badge '+cls+'">'+p+'% от плана</div>';
+    }
     html+='<div class="row2">';
     html+='<div>📋 План: <span>'+fmtK(d.plan)+'</span></div>';
     // Прогноз показываем только для текущего месяца (для прошлых = факту)
