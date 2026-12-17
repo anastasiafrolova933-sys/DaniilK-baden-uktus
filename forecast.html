@@ -40,8 +40,180 @@ td{padding:7px 10px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.05)
 })();</script>
 <div class=hdr>
 <h1>Посещаемость 2026 — факт и прогноз по дням · Термаль</h1>
-<div class=sub>Сформирован: 16.12.2026 18:05 &nbsp;|&nbsp; Только термальный комплекс (без кафе, СПА и резиденции) &nbsp;|&nbsp; Месяц — детализация &nbsp;|&nbsp; Δ% — изменение к 2025 &nbsp;|&nbsp; С 15.06 факт — из дашборда «Термаль УКТУС» &nbsp;|&nbsp; Прогноз: база — тот же день недели 2025, тренд по дням недели (медиана, защита от выбросов), поправка сезона и погоды</div>
+<div class=sub>Сформирован: 17.12.2026 09:19 &nbsp;|&nbsp; Только термальный комплекс (без кафе, СПА и резиденции) &nbsp;|&nbsp; Месяц — детализация &nbsp;|&nbsp; Δ% — изменение к 2025 &nbsp;|&nbsp; С 15.06 факт — из дашборда «Термаль УКТУС» &nbsp;|&nbsp; Прогноз: база — тот же день недели 2025, тренд по дням недели (медиана, защита от выбросов), поправка сезона и погоды</div>
 </div>
+<section id="thermal-plan" hidden aria-label="Гости для выполнения плана">
+<style>
+#thermal-plan{color:#f0ede8;background:#161412;border:1px solid #55462f;border-radius:11px;margin:14px 0 18px;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.45}
+#thermal-plan [hidden]{display:none!important}
+#thermal-plan .tp-top,#thermal-plan .tp-actions,#thermal-plan .tp-foot,#thermal-plan .tp-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#thermal-plan .tp-top{padding:13px 17px 0;justify-content:space-between}
+#thermal-plan h2{color:#e2c497;font-size:16px;font-weight:650}
+#thermal-plan button,#thermal-plan select,#thermal-plan input{background:#100f0e;color:#eddfca;border:1px solid #5b4b36;border-radius:6px;min-height:32px;padding:5px 10px;font:inherit;font-weight:550;cursor:pointer}
+#thermal-plan input{width:135px;cursor:text}
+#thermal-plan button:hover,#thermal-plan button[aria-expanded=true],#thermal-plan select:hover{border-color:#c8a97e;color:#f5d399;background:#2c241b}
+#thermal-plan :focus-visible{outline:2px solid #c8a97e;outline-offset:2px}
+#thermal-plan .tp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:13px 17px}
+#thermal-plan .tp-grid>div+div{border-left:1px solid #373029;padding-left:18px}
+#thermal-plan .tp-grid span,#thermal-plan .tp-help,#thermal-plan .tp-muted{font-size:12px;color:#b9b1a7}
+#thermal-plan .tp-grid strong{font-size:clamp(20px,1.65vw,27px);line-height:1.25;display:block;margin-top:3px;letter-spacing:-.03em}
+#thermal-plan .tp-gold{color:#e3bf86}
+#thermal-plan .tp-blue{color:#a7c7e8}
+#thermal-plan .tp-green{color:#99d3a7}
+#thermal-plan .tp-coral{color:#f09c87}
+#thermal-plan .tp-foot{padding:9px 17px;justify-content:space-between;background:#211c16;border-radius:0 0 10px 10px}
+#thermal-plan .tp-body{padding:14px 17px;border-top:1px solid #42392e}
+#thermal-plan .tp-scroll{overflow:auto;max-height:430px;border:1px solid #393129;border-radius:6px;margin:8px 0}
+#thermal-plan table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}
+#thermal-plan th,#thermal-plan td{text-align:right;font-size:12px;letter-spacing:0;text-transform:none;padding:7px 10px;font-weight:450}
+#thermal-plan th{top:0;background:#211d19;color:#d9ba8a;font-weight:600;z-index:2;position:sticky}
+#thermal-plan th:first-child,#thermal-plan td:first-child{text-align:left}
+#thermal-plan tr.tp-selected{background:#30271b}
+#thermal-plan .tp-day{border:none;background:none;min-height:24px;padding:1px 3px;color:#e3c299;font-weight:600}
+#thermal-plan .tp-method{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#thermal-plan p{margin:5px 0 8px;max-width:92ch}
+#thermal-plan .tp-form{margin:10px 0}
+#thermal-plan .tp-prices{max-height:none}
+@media(max-width:850px){
+ #thermal-plan .tp-grid{grid-template-columns:1fr 1fr}
+ #thermal-plan .tp-grid>div:nth-child(3){border:0;padding:0}
+ #thermal-plan .tp-method{grid-template-columns:1fr;gap:8px}
+}
+</style>
+<div class="tp-top">
+  <h2>Гости для выполнения плана</h2>
+  <div class="tp-actions">
+    <select id="tp-date" aria-label="Дата расчёта"></select>
+    <button type="button" aria-expanded="false" aria-controls="tp-days">По дням</button>
+    <button type="button" aria-expanded="false" aria-controls="tp-rates">Тарифы и расчёт</button>
+  </div>
+</div>
+<div aria-live="polite">
+  <div class="tp-grid">
+    <div><span>Нужно гостей по тарифам</span><strong class="tp-gold" id="tp-goal"></strong></div>
+    <div><span>Прогноз гостей</span><strong class="tp-blue" id="tp-model"></strong></div>
+    <div><span>Расчётный чек</span><strong id="tp-yield"></strong></div>
+    <div><span>План выручки Thermal</span><strong id="tp-plan"></strong></div>
+  </div>
+  <div class="tp-foot"><b id="tp-gap"></b><span id="tp-info" class="tp-muted"></span></div>
+</div>
+<div id="tp-days" class="tp-body" hidden>
+  <b>Дневной план и факт</b>
+  <div class="tp-scroll" tabindex="0" aria-label="Сравнение по дням">
+    <table><thead><tr><th>Дата</th><th>План, ₽</th><th>Чек по тарифам, ₽</th><th>Нужно гостей</th><th>Прогноз гостей</th><th>Факт гостей</th><th>Факт − прогноз</th><th>Чек факт, ₽</th><th>Выручка, ₽</th><th>Выполнение</th></tr></thead><tbody id="tp-rows"></tbody></table>
+  </div>
+  <p class="tp-help">Нажмите на дату для детализации. На день визита сохраняется последний расчёт цели. Звёздочкой отмечены цели, восстановленные задним числом. Прогноз посещаемости за эти даты взят из архива за предыдущий день. Факт появляется после закрытия дня.</p>
+</div>
+<div id="tp-rates" class="tp-body" hidden>
+  <div class="tp-method">
+    <div>
+      <label>Прайс <select id="tp-period"></select></label>
+      <div class="tp-scroll tp-prices"><table><thead><tr><th>День</th><th>Общий</th><th>Льготный</th><th>Приорити</th></tr></thead><tbody id="tp-price-list"></tbody></table></div>
+      <div class="tp-help">Цены в рублях за 2 ч / 3 ч / безлимит, если он предусмотрен.</div>
+      <p id="tp-note"></p>
+    </div>
+    <div>
+      <b id="tp-explain-title"></b>
+      <p id="tp-formula"></p>
+      <p id="tp-fit" class="tp-help"></p>
+      <p id="tp-extra" class="tp-help"></p>
+      <p class="tp-help">Доли билетов оценены по продажам зимы 2025–2026 после исключения выбросов. Для прочих позиций сохранена их историческая выручка. Новые тарифы без истории продаж учитываются через фактический чек. Прогноз гостей учитывает историю, день недели и доступную погоду.</p>
+      <div class="tp-form"><label>Свой план, ₽ <input type="number" id="tp-custom" min="1" max="1000000000" step="1" placeholder="Сумма" inputmode="numeric"></label><output id="tp-result" for="tp-custom"></output></div>
+      <span class="tp-help" id="tp-source"></span>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="tp-data">{"asof":"2026-12-17","source":"17.12.2026 09:19","rows":[{"date":"2026-12-14","id":"dec","kind":"weekday","group":"1","calc":{"plan":706129,"check":1370,"target":516,"model":311,"raw":1370,"n":0,"stamp":"17.12.2026 09:19","beforeLate":502},"actual":414,"cash":627705,"retro":true},{"date":"2026-12-15","id":"dec","kind":"weekday","group":"2","calc":{"plan":806129,"check":1409,"target":573,"model":293,"raw":1385,"n":1,"stamp":"17.12.2026 09:19","beforeLate":557},"actual":314,"cash":426082,"retro":true},{"date":"2026-12-16","id":"dec","kind":"weekday","group":"3","calc":{"plan":806129,"check":1349,"target":598,"model":312,"raw":1332,"n":2,"stamp":"17.12.2026 09:19","beforeLate":580},"actual":430,"cash":615185,"retro":true},{"date":"2026-12-17","id":"dec","kind":"weekday","group":"4","calc":{"plan":796129,"check":1417,"target":562,"model":291,"raw":1379,"n":3,"stamp":"17.12.2026 09:19","beforeLate":545},"actual":null,"cash":null,"retro":false},{"date":"2026-12-18","id":"dec","kind":"weekday","group":"5","calc":{"plan":1356129,"check":1406,"target":965,"model":510,"raw":1368,"n":3,"stamp":"17.12.2026 09:19","beforeLate":921},"actual":null,"cash":null,"retro":false},{"date":"2026-12-19","id":"dec","kind":"sat","group":"6","calc":{"plan":1666129,"check":2352,"target":709,"model":420,"raw":2352,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2026-12-20","id":"dec","kind":"sun","group":"0","calc":{"plan":1366129,"check":2152,"target":635,"model":461,"raw":2152,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2026-12-21","id":"dec","kind":"weekday","group":"1","calc":{"plan":711129,"check":1408,"target":506,"model":355,"raw":1370,"n":3,"stamp":"17.12.2026 09:19","beforeLate":492},"actual":null,"cash":null,"retro":false},{"date":"2026-12-22","id":"dec","kind":"weekday","group":"2","calc":{"plan":766129,"check":1423,"target":539,"model":326,"raw":1385,"n":3,"stamp":"17.12.2026 09:19","beforeLate":525},"actual":null,"cash":null,"retro":false},{"date":"2026-12-23","id":"dec","kind":"weekday","group":"3","calc":{"plan":896129,"check":1369,"target":655,"model":364,"raw":1332,"n":3,"stamp":"17.12.2026 09:19","beforeLate":636},"actual":null,"cash":null,"retro":false},{"date":"2026-12-24","id":"dec","kind":"weekday","group":"4","calc":{"plan":906129,"check":1417,"target":640,"model":266,"raw":1379,"n":3,"stamp":"17.12.2026 09:19","beforeLate":620},"actual":null,"cash":null,"retro":false},{"date":"2026-12-25","id":"dec","kind":"weekday","group":"5","calc":{"plan":1356129,"check":1406,"target":965,"model":462,"raw":1368,"n":3,"stamp":"17.12.2026 09:19","beforeLate":921},"actual":null,"cash":null,"retro":false},{"date":"2026-12-26","id":"dec","kind":"sat","group":"6","calc":{"plan":1666129,"check":2352,"target":709,"model":385,"raw":2352,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2026-12-27","id":"dec","kind":"sun","group":"0","calc":{"plan":1366129,"check":2152,"target":635,"model":351,"raw":2152,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2026-12-28","id":"dec","kind":"weekday","group":"1","calc":{"plan":706129,"check":1408,"target":502,"model":424,"raw":1370,"n":3,"stamp":"17.12.2026 09:19","beforeLate":488},"actual":null,"cash":null,"retro":false},{"date":"2026-12-29","id":"dec","kind":"weekday","group":"2","calc":{"plan":766129,"check":1423,"target":539,"model":368,"raw":1385,"n":3,"stamp":"17.12.2026 09:19","beforeLate":525},"actual":null,"cash":null,"retro":false},{"date":"2026-12-30","id":"dec","kind":"weekday","group":"3","calc":{"plan":806129,"check":1369,"target":589,"model":462,"raw":1332,"n":3,"stamp":"17.12.2026 09:19","beforeLate":572},"actual":null,"cash":null,"retro":false},{"date":"2026-12-31","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":1206129,"check":3334,"target":362,"model":471,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-01","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-02","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-03","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-04","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-05","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-06","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-07","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-08","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-09","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false},{"date":"2027-01-10","id":"newyear","kind":"holiday","group":"holiday","calc":{"plan":null,"check":3334,"target":null,"model":null,"raw":3334,"n":0,"stamp":"17.12.2026 09:19","beforeLate":null},"actual":null,"cash":null,"retro":false}],"periods":[{"start":"2026-07-23","end":"2026-09-29","id":"summer","archive":true,"label":"Архив с 23 июля","note":"Окончание периода ориентировочное. Указана исходная акция с 20:45 за 1 250 ₽.","weekday":{"general":[1800,2200],"reduced":[1700,1900],"priority":[3600,4400]},"sat":{"general":[2600,3000],"reduced":[2100,2500],"priority":[5200,6000]},"sun":{"general":[2400,2800],"reduced":[1900,2300],"priority":[4800,5600]},"late":1250},{"start":"2026-09-30","end":"2026-12-07","id":"autumn","archive":true,"label":"Осенний прайс","note":"Даты ориентировочные. Для 8–13 декабря нет подтверждённого прайса.","weekday":{"general":[1700,2100,2700],"reduced":[1600,1800,2300],"priority":[3400,4200]},"sat":{"general":[2400,2800,3600],"reduced":[1900,2300,2900],"priority":[4800,5600]},"sun":{"general":[2200,2600,3300],"reduced":[1800,2100,2700],"priority":[4400,5200]}},{"start":"2026-12-14","end":"2026-12-30","id":"dec","archive":false,"label":"Декабрь","note":"«Ещё не поздно» с 20:45 по будням — 1 250 ₽ вместо 1 500 ₽. Безлимит и приорити без дополнительных скидок.","weekday":{"general":[1450,1650,2900],"reduced":[1200,1400,2300],"priority":[3500,4100]},"sat":{"general":[2300,2850,3800],"reduced":[1750,2050,2900],"priority":[4600,5700]},"sun":{"general":[2200,2600,3300],"reduced":[1750,2050,2700],"priority":[4400,5200]},"late":1250,"lateWas":1500,"morning":1600,"dinnerPair":4500,"studentDiscount":0.2,"parentDiscount":0.2},{"start":"2026-12-31","end":"2027-01-10","id":"newyear","archive":false,"label":"Новогодние праздники","note":"Единые цены. Акции отключены на весь период.","holiday":{"general":[3250,3850],"reduced":[2600,2900],"priority":[6500,7700]}}],"mix":{"1":{"days":11,"visits":7640,"otherRevenue":1073965.01,"counts":{"dinner":54.0,"family":426.0,"free":263.0,"general2":1291.0,"general3":2411.0,"late":1187.0,"morning":49.0,"parent2":15.0,"parent3":48.0,"reduced2":178.0,"reduced3":568.0}},"2":{"days":11,"visits":6445,"otherRevenue":897935.0,"counts":{"dinner":52.0,"family":334.0,"free":195.0,"general2":1155.0,"general3":1966.0,"late":993.0,"morning":37.0,"parent2":13.0,"parent3":27.0,"reduced2":235.0,"reduced3":545.0}},"3":{"days":11,"visits":6987,"otherRevenue":1056601.0,"counts":{"dinner":62.0,"family":283.0,"free":162.0,"general2":1099.0,"general3":1728.0,"late":1147.0,"morning":46.0,"parent2":6.0,"parent3":17.0,"reduced2":174.0,"reduced3":478.0,"student2":125.0,"student3":468.0}},"4":{"days":11,"visits":6091,"otherRevenue":987992.41,"counts":{"dinner":64.0,"family":272.0,"free":157.0,"general2":1037.0,"general3":1860.0,"late":1100.0,"morning":28.0,"parent2":2.0,"parent3":19.0,"reduced2":160.0,"reduced3":416.0}},"5":{"days":8,"visits":7780,"otherRevenue":1083225.0,"counts":{"dinner":72.0,"family":395.0,"free":237.0,"general2":901.0,"general3":2164.0,"late":2039.0,"morning":24.0,"parent2":7.0,"parent3":35.0,"reduced2":161.0,"reduced3":706.0}},"6":{"days":10,"visits":7801,"otherRevenue":199530.05,"counts":{"family":733.0,"free":367.0,"general2":1969.0,"general3":3271.0,"reduced2":391.0,"reduced3":743.0}},"0":{"days":9,"visits":6636,"otherRevenue":157219.0,"counts":{"family":659.0,"free":327.0,"general2":1749.0,"general3":2557.0,"reduced2":327.0,"reduced3":655.0}},"holiday":{"days":10,"visits":20410,"otherRevenue":54806.0,"counts":{"general2":5482.0,"general3":9304.0,"priority2":4.0,"priority3":11.0,"reduced2":1360.0,"reduced3":3692.0}}}}</script>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('thermal-plan');
+  const el=id=>root.querySelector('#tp-'+id);
+  const data=JSON.parse(el('data').textContent);
+  const fmt=n=>n==null?'—':Number(n).toLocaleString('ru-RU');
+  const rub=n=>n==null?'—':fmt(n)+' ₽';
+  const short=s=>s.slice(8)+'.'+s.slice(5,7);
+  const label=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+  const percent=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';
+  const sign=n=>(n>0?'+':'')+fmt(n);
+  const date=el('date'),period=el('period'),rows=data.rows;
+  const current=()=>rows[date.selectedIndex];
+  if(!rows.length || data.asof>rows[rows.length-1].date)return;
+  rows.forEach(r=>date.add(new Option((data.asof===r.date?'Сегодня · ':'')+label(r.date),r.date)));
+  date.selectedIndex=Math.max(0,rows.findIndex(r=>r.date>=data.asof));
+  data.periods.forEach(p=>period.add(new Option(short(p.start)+' – '+short(p.end)+' · '+p.label,p.id)));
+  const cell=(tr,txt,cls='')=>{const td=tr.insertCell();td.textContent=txt;td.className=cls;return td;};
+  rows.forEach((r,i)=>{
+    const c=r.calc,tr=el('rows').insertRow(),btn=document.createElement('button');
+    btn.className='tp-day';btn.type='button';btn.textContent=short(r.date)+(r.retro?' *':'');
+    btn.onclick=()=>{date.selectedIndex=i;render();};
+    cell(tr,'').appendChild(btn);
+    cell(tr,fmt(c.plan));cell(tr,fmt(c.check));cell(tr,fmt(c.target),'tp-gold');cell(tr,fmt(c.model),'tp-blue');
+    cell(tr,fmt(r.actual));
+    cell(tr,r.actual!=null&&c.model!=null?sign(r.actual-c.model):'—');
+    cell(tr,r.actual?fmt(Math.round(r.cash/r.actual)):'—');cell(tr,fmt(r.cash));
+    const done=r.cash!=null&&c.plan?r.cash*100/c.plan:null;
+    cell(tr,done==null?'—':percent(done),done==null?'':done>=100?'tp-green':'tp-coral');
+  });
+  function showRates(){
+    const p=data.periods[period.selectedIndex],body=el('price-list');
+    body.replaceChildren();
+    for(const [key,name] of [['weekday','Пн–пт'],['sat','Суббота'],['sun','Воскресенье'],['holiday','Все дни']]){
+      if(!p[key])continue;
+      const tr=body.insertRow();cell(tr,name);
+      for(const field of ['general','reduced','priority'])cell(tr,p[key][field].map(fmt).join(' / '));
+    }
+    el('note').textContent=p.note+(p.id!==current().id?' Вы просматриваете другой прайс. Расчёт за выбранную дату не меняется.':'');
+  }
+  function simulate(){
+    const v=el('custom').valueAsNumber;
+    el('result').textContent=v>0&&Number.isInteger(v)&&v<=1e9?'Нужно гостей — '+fmt(Math.ceil(v/current().calc.check)):'';
+  }
+  function render(){
+    const r=current(),c=r.calc,p=data.periods.find(p=>p.id===r.id),mix=data.mix[r.group];
+    el('goal').textContent=fmt(c.target);
+    el('model').textContent=fmt(c.model);
+    el('yield').textContent=rub(c.check);
+    el('plan').textContent=rub(c.plan);
+    const gap=el('gap');
+    gap.className='';
+    if(!c.plan)gap.textContent='В таблице пока нет плана. Свой план можно проверить в «Тарифах и расчёте».';
+    else if(r.actual!=null){
+      gap.textContent='Факт гостей — '+fmt(r.actual)+' · выручка '+rub(r.cash)+' · выполнено '+percent(100*r.cash/c.plan);
+      gap.className=r.cash>=c.plan?'tp-green':'tp-coral';
+    }else if(c.model!=null){
+      const diff=c.model-c.target;
+      gap.textContent=diff<0?'Цель выше прогноза на '+fmt(-diff)+' чел.':diff===0?'Прогноз совпадает с целью':'Прогноз выше цели на '+fmt(diff)+' чел.';
+      gap.className=diff<0?'tp-coral':'tp-green';
+    }else gap.textContent='Прогноз посещаемости отсутствует';
+    el('info').textContent=(r.retro?'Расчёт задним числом · ':'')+(p.holiday?'Новый год · без акций':r.kind==='weekday'?'Будни · вечерний билет '+rub(p.late):r.kind==='sat'?'Тариф субботы':'Тариф воскресенья');
+    el('explain-title').textContent='Расчёт на '+short(r.date)+'.'+r.date.slice(0,4);
+    el('formula').textContent=c.plan?rub(c.plan)+' ÷ '+rub(c.check)+' за гостя. Округляем вверх до '+fmt(c.target)+' чел.':'Для расчёта цели нужен план выручки Thermal за этот день.';
+    el('fit').textContent='В выборке '+fmt(mix.visits)+' посещений за '+mix.days+' дн. По тарифам получается '+rub(c.raw)+' на гостя. '+(c.n?'После сверки с фактом за '+c.n+' дн. с тем же прайсом — '+rub(c.check)+'.':'Сопоставимых закрытых дней с этим прайсом пока нет.');
+    el('extra').textContent=p.holiday?'За основу взяты продажи прошлых новогодних каникул. Детские билеты отнесены к льготным.':r.kind==='weekday'?'Доля вечерних билетов в выборке — '+percent(100*(mix.counts.late||0)/mix.visits)+'. Скидки не складываются. Для остальных известных акций использованы условия июльского прайса.':'Для субботы и воскресенья использованы отдельные цены и доли билетов. Вечерняя акция не применяется.';
+    if(c.beforeLate)el('extra').textContent+=' При прежней цене '+rub(p.lateWas)+' и тех же долях для плана потребовалось бы '+fmt(c.beforeLate)+' чел.';
+    el('source').textContent='Выгрузка Thermal от '+data.source+'. '+(r.retro?'Цель восстановлена за прошлую дату.':'Расчёт от '+c.stamp+'.')+' Свой план не сохраняется.';
+    period.value=r.id;showRates();simulate();
+    Array.from(el('rows').rows).forEach((tr,i)=>tr.classList.toggle('tp-selected',i===date.selectedIndex));
+  }
+  root.querySelectorAll('button[aria-controls]').forEach(b=>b.onclick=()=>{
+    const open=b.getAttribute('aria-expanded')!=='true';
+    root.querySelectorAll('button[aria-controls]').forEach(x=>{
+      const shown=x===b&&open;
+      x.setAttribute('aria-expanded',String(shown));
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!shown;
+    });
+    if(open&&b.getAttribute('aria-controls')==='tp-days'){
+      const scroll=el('days').querySelector('.tp-scroll'),tr=el('rows').rows[Math.max(0,date.selectedIndex-3)];
+      scroll.scrollTop=0;scroll.scrollTop=tr.getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.querySelector('thead').offsetHeight-1;
+    }
+  });
+  date.onchange=render;period.onchange=showRates;el('custom').oninput=simulate;
+  render();root.hidden=false;
+})();
+</script>
+</section>
+
 <table><thead><tr><th>Период / Дата</th><th>Тип</th><th class=h-g id=th-g>Гостей</th><th class=h-dg>Δ% гости</th><th id=th-r>Выручка, млн ₽</th><th class=h-dr>Δ% выручка</th><th class=h-a>Ср. чек, ₽</th></tr></thead>
 <tbody id=tb><tr class='mr' data-mi='0'><td><span class=ar id=a0>&#9654;</span> <b>Январь 2026</b></td><td><span class=bf>Факт</span></td><td class='c-g'>34 980</td><td class='c-dg'><span class=dm>-13.2%</span></td><td class='c-r'>80,6</td><td class='c-dr'><span class=dm>-6.1%</span></td><td class='c-a'>2 305</td></tr>
 <tr class='drow g0' style='display:none'><td style='padding-left:26px'>01.01.2026 (Чт)</td><td><span class=bf>Факт</span></td><td class='c-g'>1 689</td><td class='c-dg'><span class=dm>-14.1%</span></td><td class='c-r'>4,67</td><td class='c-dr'><span class=dm>-13.1%</span></td><td class='c-a'>2 764</td></tr>
@@ -388,7 +560,7 @@ td{padding:7px 10px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.05)
 <tr class='drow g10 wk' style='display:none'><td style='padding-left:26px'>28.11.2026 (Сб)</td><td><span class=bf>Факт</span></td><td class='c-g'>1 042</td><td class='c-dg'><span class=dp>+16%</span></td><td class='c-r'>2,02</td><td class='c-dr'><span class=dp>+66.8%</span></td><td class='c-a'>1 935</td></tr>
 <tr class='drow g10 wk' style='display:none'><td style='padding-left:26px'>29.11.2026 (Вс)</td><td><span class=bf>Факт</span></td><td class='c-g'>746</td><td class='c-dg'><span class=dm>-27.4%</span></td><td class='c-r'>1,46</td><td class='c-dr'><span class=dm>-36.8%</span></td><td class='c-a'>1 958</td></tr>
 <tr class='drow g10' style='display:none'><td style='padding-left:26px'>30.11.2026 (Пн)</td><td><span class=bf>Факт</span></td><td class='c-g'>449</td><td class='c-dg'><span class=dm>-48.5%</span></td><td class='c-r'>0,64</td><td class='c-dr'><span class=dm>-63.3%</span></td><td class='c-a'>1 415</td></tr>
-<tr class='mr' data-mi='11'><td><span class=ar id=a11>&#9654;</span> <b>Декабрь 2026</b></td><td><span class=bf>Факт</span> <span class=bp>Прогноз</span></td><td class='c-g'>12 607</td><td class='c-dg'><span class=dm>-33.6%</span></td><td class='c-r'>23,6</td><td class='c-dr'><span class=dm>-25.2%</span></td><td class='c-a'>1 871</td></tr>
+<tr class='mr' data-mi='11'><td><span class=ar id=a11>&#9654;</span> <b>Декабрь 2026</b></td><td><span class=bf>Факт</span> <span class=bp>Прогноз</span></td><td class='c-g'>12 976</td><td class='c-dg'><span class=dm>-31.7%</span></td><td class='c-r'>24,2</td><td class='c-dr'><span class=dm>-23.2%</span></td><td class='c-a'>1 865</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>01.12.2026 (Вт)</td><td><span class=bf>Факт</span></td><td class='c-g'>384</td><td class='c-dg'><span class=dm>-39.9%</span></td><td class='c-r'>0,60</td><td class='c-dr'><span class=dm>-33.3%</span></td><td class='c-a'>1 566</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>02.12.2026 (Ср)</td><td><span class=bf>Факт</span></td><td class='c-g'>470</td><td class='c-dg'><span class=dp>+4.9%</span></td><td class='c-r'>0,69</td><td class='c-dr'><span class=dp>+7.7%</span></td><td class='c-a'>1 464</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>03.12.2026 (Чт)</td><td><span class=bf>Факт</span></td><td class='c-g'>396</td><td class='c-dg'><span class=dm>-32.9%</span></td><td class='c-r'>0,61</td><td class='c-dr'><span class=dm>-27.8%</span></td><td class='c-a'>1 539</td></tr>
@@ -404,12 +576,12 @@ td{padding:7px 10px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.05)
 <tr class='drow g11 wk' style='display:none'><td style='padding-left:26px'>13.12.2026 (Вс)</td><td><span class=bf>Факт</span></td><td class='c-g'>486</td><td class='c-dg'><span class=dm>-32.4%</span></td><td class='c-r'>1,13</td><td class='c-dr'><span class=dm>-30.5%</span></td><td class='c-a'>2 325</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>14.12.2026 (Пн)</td><td><span class=bf>Факт</span></td><td class='c-g'>414</td><td class='c-dg'><span class=dm>-41.1%</span></td><td class='c-r'>0,63</td><td class='c-dr'><span class=dm>-56.7%</span></td><td class='c-a'>1 516</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>15.12.2026 (Вт)</td><td><span class=bf>Факт</span></td><td class='c-g'>314</td><td class='c-dg'><span class=dm>-41%</span></td><td class='c-r'>0,43</td><td class='c-dr'><span class=dm>-40.7%</span></td><td class='c-a'>1 357</td></tr>
-<tr class='drow g11 td' style='display:none'><td style='padding-left:26px'>16.12.2026 (Ср)</td><td><span class=bn>Нет данных</span></td><td class='c-g'>—</td><td class='c-dg'><span class=nd>—</span></td><td class='c-r'>—</td><td class='c-dr'><span class=nd>—</span></td><td class='c-a'>—</td></tr>
-<tr class='drow g11' style='display:none'><td style='padding-left:26px'>17.12.2026 (Чт)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>291</td><td class='c-dg'><span class=dm>-38.1%</span></td><td class='c-r'>0,46</td><td class='c-dr'><span class=dm>-31.9%</span></td><td class='c-a'>1 578</td></tr>
-<tr class='drow g11' style='display:none'><td style='padding-left:26px'>18.12.2026 (Пт)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>440</td><td class='c-dg'><span class=dm>-10%</span></td><td class='c-r'>0,76</td><td class='c-dr'><span class=dp>+10.6%</span></td><td class='c-a'>1 726</td></tr>
-<tr class='drow g11 wk' style='display:none'><td style='padding-left:26px'>19.12.2026 (Сб)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>362</td><td class='c-dg'><span class=dm>-49.7%</span></td><td class='c-r'>0,85</td><td class='c-dr'><span class=dm>-17.2%</span></td><td class='c-a'>2 340</td></tr>
-<tr class='drow g11 wk' style='display:none'><td style='padding-left:26px'>20.12.2026 (Вс)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>397</td><td class='c-dg'><span class=dm>-1.5%</span></td><td class='c-r'>0,85</td><td class='c-dr'><span class=dm>-7.9%</span></td><td class='c-a'>2 139</td></tr>
-<tr class='drow g11' style='display:none'><td style='padding-left:26px'>21.12.2026 (Пн)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>317</td><td class='c-dg'><span class=dm>-45%</span></td><td class='c-r'>0,53</td><td class='c-dr'><span class=dm>-56%</span></td><td class='c-a'>1 656</td></tr>
+<tr class='drow g11' style='display:none'><td style='padding-left:26px'>16.12.2026 (Ср)</td><td><span class=bf>Факт</span></td><td class='c-g'>430</td><td class='c-dg'><span class=dm>-12.4%</span></td><td class='c-r'>0,62</td><td class='c-dr'><span class=dm>-10.3%</span></td><td class='c-a'>1 431</td></tr>
+<tr class='drow g11 td' style='display:none'><td style='padding-left:26px'>17.12.2026 (Чт)</td><td><span class=bn>Нет данных</span></td><td class='c-g'>—</td><td class='c-dg'><span class=nd>—</span></td><td class='c-r'>—</td><td class='c-dr'><span class=nd>—</span></td><td class='c-a'>—</td></tr>
+<tr class='drow g11' style='display:none'><td style='padding-left:26px'>18.12.2026 (Пт)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>510</td><td class='c-dg'><span class=dp>+4.3%</span></td><td class='c-r'>0,88</td><td class='c-dr'><span class=dp>+28.3%</span></td><td class='c-a'>1 728</td></tr>
+<tr class='drow g11 wk' style='display:none'><td style='padding-left:26px'>19.12.2026 (Сб)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>420</td><td class='c-dg'><span class=dm>-41.7%</span></td><td class='c-r'>0,98</td><td class='c-dr'><span class=dm>-3.9%</span></td><td class='c-a'>2 340</td></tr>
+<tr class='drow g11 wk' style='display:none'><td style='padding-left:26px'>20.12.2026 (Вс)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>461</td><td class='c-dg'><span class=dp>+14.4%</span></td><td class='c-r'>0,98</td><td class='c-dr'><span class=dp>+6.8%</span></td><td class='c-a'>2 136</td></tr>
+<tr class='drow g11' style='display:none'><td style='padding-left:26px'>21.12.2026 (Пн)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>355</td><td class='c-dg'><span class=dm>-38.4%</span></td><td class='c-r'>0,59</td><td class='c-dr'><span class=dm>-50.7%</span></td><td class='c-a'>1 656</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>22.12.2026 (Вт)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>326</td><td class='c-dg'><span class=dm>-40%</span></td><td class='c-r'>0,55</td><td class='c-dr'><span class=dm>-31.1%</span></td><td class='c-a'>1 676</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>23.12.2026 (Ср)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>364</td><td class='c-dg'><span class=dm>-35%</span></td><td class='c-r'>0,53</td><td class='c-dr'><span class=dm>-37.2%</span></td><td class='c-a'>1 456</td></tr>
 <tr class='drow g11' style='display:none'><td style='padding-left:26px'>24.12.2026 (Чт)</td><td><span class=bp>Прогноз (расчёт)</span></td><td class='c-g'>266</td><td class='c-dg'><span class=dm>-51.5%</span></td><td class='c-r'>0,44</td><td class='c-dr'><span class=dm>-43.8%</span></td><td class='c-a'>1 641</td></tr>
@@ -445,7 +617,7 @@ document.addEventListener('touchend',function(e){
 });
 </script>
 <!-- BADEN_CHAT_WIDGET -->
-<script src="chat-widget.js?v=202612170800" data-report="forecast"></script>
+<script src="chat-widget.js?v=202612170919" data-report="forecast"></script>
 <!-- BADEN_AUDIT -->
 <script src="js/audit.js"></script>
 
