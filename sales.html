@@ -123,6 +123,14 @@ th.t,td.t{border-left:2px solid #c8a96e33}
 .loc-status{font-size:11px;color:var(--text-dim);display:flex;align-items:center;gap:6px}
 .loc-status .dot-active{background:var(--green);width:7px;height:7px;border-radius:50%;display:inline-block}
 .loc-status .dot-soon{background:var(--orange);width:7px;height:7px;border-radius:50%;display:inline-block}
+.forecast-link{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:7px 14px;border:1px solid var(--gold-dim);border-radius:8px;color:var(--gold);background:var(--bg2);font-size:13px;font-weight:600;line-height:18px;text-decoration:none;white-space:nowrap}
+.forecast-link:hover,.forecast-link:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.forecast-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:850px){
+  .loc-bar{gap:10px}
+  .loc-select{order:1;flex:1 1 100%;min-width:0;width:100%}
+  .loc-status{order:2}
+}
 .no-data-overlay{display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;text-align:center;background:var(--card);border-radius:var(--radius);border:1px solid var(--border);margin:16px}
 .no-data-overlay.active{display:flex}
 .no-data-overlay .nd-title{font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:8px}
@@ -175,6 +183,10 @@ th.t,td.t{border-left:2px solid #c8a96e33}
     <span class="dot-active" id="locDot"></span>
     <span id="locStatusText">данные загружены</span>
   </span>
+  <a class="forecast-link" href="forecast.html" title="Прогноз посещаемости и выручки — Уктус">
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M3 15l6-6 4 4 8-8M15 5h6v6"/></svg>
+    Прогноз
+  </a>
 </div>
 
 <!-- ── Заглушка для локаций без данных ── -->
@@ -914,6 +926,10 @@ function initialLoc(){
 function rememberLoc(loc){ try{ localStorage.setItem('bbt_loc', loc); }catch(e){} }
 function initLocBar(){
   var bar=document.getElementById('locBar'); if(bar)bar.style.display='flex';
+  // В локальной копии HTML соседнего файла forecast.html нет.
+  if(location.protocol==='file:' && bar){
+    bar.querySelector('.forecast-link').href='https://anastasiafrolova933-sys.github.io/DaniilK-baden-uktus/forecast.html';
+  }
   var sel=document.getElementById('locSelect'); if(!sel)return;
   Array.prototype.slice.call(sel.options).forEach(function(opt){
     opt.text=opt.text.replace(' — нет данных','');
