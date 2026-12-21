@@ -16,6 +16,7 @@ nav{border-bottom:1px solid var(--line);gap:30px;overflow:auto;scrollbar-width:n
 @media(max-width:850px){.grid{grid-template-columns:1fr;gap:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(3):before{display:none}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metric strong{font-size:26px}.tools button span{display:none}.actions button span{display:none}.brand{font-size:11px;letter-spacing:1.5px}.actions{font-size:12px}.headline{padding-top:21px}nav{gap:20px}.row.section{gap:10px}.section h2{font-size:19px}.chart{padding:15px 17px 6px}.plot svg{max-height:300px}.insight{align-items:flex-start}.insight .icon{margin-top:3px}.section .strip{gap:6px}.section p{font-size:12px}.control+.control{margin-top:12px}main{padding-top:17px}.result .flex{flex-wrap:wrap;gap:13px}.top .crumb{margin:0;padding-left:9px}.box:not(.tablebox){padding:15px}th,td{padding:9px 12px}}
 @media(max-width:550px){.wrap{padding:0 14px}.top{min-height:55px;gap:4px}.brand{gap:5px;font-size:0}.brand svg{width:32px}.crumb{white-space:nowrap}.tools{gap:5px}.top .tools button{padding:6px 8px;min-height:32px}.status{font-size:11px;gap:5px;margin-right:2px}.headline{padding:17px 0 9px}h1{font-size:25px;letter-spacing:-.8px}h1 span{font-size:18px;display:inline;margin-left:4px}.kicker{font-size:10px;margin-bottom:6px}.metric{padding:13px 12px}.metric>div{font-size:12px}.metric strong{font-size:22px}.metric small{font-size:11px;gap:4px}.tag{font-size:11px;padding:3px 5px}nav{gap:16px}nav button{padding:9px 0 11px;font-size:13px}nav .icon{display:none}.legend{font-size:11px;padding:9px 0}.plot{margin-top:8px}.box.chart{padding:12px 10px 5px}.story{display:grid;grid-template-columns:1fr;gap:6px}.insight{font-size:13px;line-height:1.48}.insight .icon{display:none}.chart h3{font-size:14px}.chart .row{padding:0 3px}.strip select{padding:6px 8px}.tablebox .row{padding:13px}.scroll table{font-size:12.5px}.scroll th,.scroll td{padding:10px}.fig{font-size:26px}.result .flex>div{flex:1}.section p{line-height:1.4}.result .row{gap:5px}.top .flex{gap:6px}.space{margin-top:16px}}
 @media(max-width:550px){.top .tools{flex-wrap:nowrap;gap:3px}.brand{gap:0;letter-spacing:0}.top .crumb{margin:0;padding-left:6px}.top .status{font-size:11px;gap:4px}.top button#print{display:none}.top .flex{gap:6px}.metric>div{line-height:1.28}.plot .ev{font-size:10px}.story{gap:4px 8px}.plot{min-height:180px}.chart .readout{font-size:11px}.tablebox .scroll{scrollbar-width:thin}}@media(max-width:390px){.brand{display:none}.top .crumb{border:none;padding-left:0}.metric strong{font-size:20px}nav{gap:12px}nav button{font-size:12px}}@media print{ :root{color-scheme:light;--surface:white;--fg:#142d2b;--muted:#435451;--gold:#925314;--line:#d6e0dd;--bg:white;--raise:#eff4f1;--mint:#096f61;--red:#ad3b23;--blue:#24568a;--shade:white;--greenbg:#e3f3ed;--redbg:#f7e4df;--goldbg:#fff0d7}*{print-color-adjust:exact}body{zoom:.75}.wrap{padding:0}.tools button,.crumb,nav,.strip,.legend label,footer,.plain,.headline .tools,details,button.reset{display:none}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.metric{padding:12px}.scroll{overflow:visible}.box{break-inside:avoid}th,td{padding:6px 7px!important;font-size:12px}.top{min-height:36px}.headline{padding:12px 0 4px}h1{font-size:26px}.box.chart{padding:11px}.chart svg{max-height:215px}.space{margin-top:12px}section{break-inside:avoid}@page{size:A3 landscape;margin:10mm}}
+[hidden]{display:none!important}.loss-mode{border-block:1px solid var(--line);margin:14px 0;padding:13px 0}.tick{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}.tick input{width:18px;height:18px;margin:0}#loss:disabled{opacity:1;color:var(--mint);-webkit-text-fill-color:var(--mint);cursor:default;border-color:transparent;background:var(--greenbg)}#lossSlider:disabled{cursor:default;opacity:.85;accent-color:var(--mint)}#sensitivitySlider{accent-color:var(--mint)}#response{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.knobs .note{margin:5px 0 0}.impact{padding:14px 0;margin-top:12px;border-block:1px solid var(--line)}.impact h2{margin-top:3px}#curve{padding:13px 0 5px}#curve svg{display:block;max-height:140px}#finding{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}#finding b{color:var(--fg)}#finding button{font-weight:600}.knobs input[type=range]{margin:9px 0 3px}.knobs #basis{color:var(--muted)}@media(max-width:550px){.loss-mode{gap:4px}.tick{font-size:13px}.tick input{margin:0;width:16px;height:16px}.control .row{gap:7px}.impact h2{font-size:17px}.impact small{font-size:11px}.impact>div{flex:1}.impact>div:last-child{text-align:right}.control input[type=number]{width:89px}#response label{font-size:13px}.knobs .note{font-size:12px}}
 </style></head>
 <body><div class="wrap">
 <header><div class="top"><div class="flex"><a href="reports.html" class="brand" aria-label="Портал отчётов"><svg viewBox="0 0 42 32" width="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 15Q7 11 12 15T21 15T30 15T39 15M3 22Q7 18 12 22T21 22T30 22T39 22M3 29Q7 25 12 29T21 29T30 29T39 29M14 8a7 7 0 0 1 14 0"/></svg>БАДЕН · УКТУС</a><a href="reports.html" class="crumb">← Отчёты</a></div>
@@ -30,7 +31,8 @@ nav{border-bottom:1px solid var(--line);gap:30px;overflow:auto;scrollbar-width:n
 <p>Оценка декабря 2026 года опирается на согласованный прогноз. На оставшиеся дни распределяем ожидаемые посещения по дневным весам из «Прогноза» и применяем расчётный чек каждого дня. При загрузке факта заменяем только соответствующие даты.</p>
 <h3>Бюджет 2027</h3><p>Источник плана — БДР «Уктус БЮДЖЕТ 2027», статья 1.1.1 «Доходы от услуг термального комплекса». По гостям к факту прибавляем прогноз оставшихся дней пропорционально их доле в месяце. Выручка 2027 на обзорных графиках — бюджет. Фактические продажи 2027 показаны отдельно в «Бюджете».</p>
 <p>Минимальный чек на остаток периода равен сумме, которую ещё нужно получить, делённой на ожидаемые посещения без фактических дней. Округляем вверх до рубля. База по тарифам учитывает прайс на 1–10 января и расчётные чеки остальных дней из исходной модели.</p>
-<h3>Внешние события</h3><p><a href="https://www.kommersant.ru/doc/6508404" target="_blank" rel="noopener">«ЮГА» · 12.02.2024</a><br><a href="https://baden-development.ru/news/v-syserti-otkrylas-fabrika-otdyxa" target="_blank" rel="noopener">«Фабрика отдыха» в Сысерти · 28.12.2024, техническое открытие</a><br><a href="https://baden-development.ru/news/v-ekaterinburge-otkrylsia-akvatermalnyi-kompleks-badenlend" target="_blank" rel="noopener">«Баденленд» в «Комсомолле» · 24.01.2026</a></p><p>Летом возможна конкуренция со стороны <a href="https://www.kommersant.ru/doc/8779437" target="_blank" rel="noopener">«Шарташ Пляжа»</a> и <a href="https://cubacuba.ru/services/plyazh" target="_blank" rel="noopener">«Куба Бич»</a>. Отметки на графиках дают контекст, сами по себе они не доказывают влияние на поток.</p></dialog>
+<h3>Почему вместе с чеком меняется поток</h3><p>За основу взят линейный сценарий из калькулятора Уктуса. При росте чека на 10% относительно тарифной базы по умолчанию теряется 4% оставшихся посещений. При росте на 20% теряется 8%. Это допущение, которое можно изменить. Ниже базы дополнительных потерь нет. Максимальная потеря — 100% незакрытого прогноза.</p>
+<p>«Свой процент потери» отключает связь с чеком. Пока галочка стоит, потеря фиксирована. Выбор ячейки таблицы включает этот режим. Точка на кривой соответствует выбранному чеку. Порог выполнения бюджета рассчитан с шагом в рубль, визиты округлены до целых. Оценка влияния цены по истории требует сопоставимых тарифов, акций и погоды.</p><h3>Внешние события</h3><p><a href="https://www.kommersant.ru/doc/6508404" target="_blank" rel="noopener">«ЮГА» · 12.02.2024</a><br><a href="https://baden-development.ru/news/v-syserti-otkrylas-fabrika-otdyxa" target="_blank" rel="noopener">«Фабрика отдыха» в Сысерти · 28.12.2024, техническое открытие</a><br><a href="https://baden-development.ru/news/v-ekaterinburge-otkrylsia-akvatermalnyi-kompleks-badenlend" target="_blank" rel="noopener">«Баденленд» в «Комсомолле» · 24.01.2026</a></p><p>Летом возможна конкуренция со стороны <a href="https://www.kommersant.ru/doc/8779437" target="_blank" rel="noopener">«Шарташ Пляжа»</a> и <a href="https://cubacuba.ru/services/plyazh" target="_blank" rel="noopener">«Куба Бич»</a>. Отметки на графиках дают контекст, сами по себе они не доказывают влияние на поток.</p></dialog>
 <script>
 'use strict';
 
@@ -145,31 +147,89 @@ function budget(){
  <div class="space">${boxTable(hd,Array.from({length:13},(_,i)=>line(i)).join(''),'compact',desc)}</div>
  <p class="note">Рост рассчитан к среднему чеку 2026 года за тот же период. Обе цели относятся к оставшимся посещениям. Целевой чек округлён вверх. Если он достигнут, прибавка равна нулю. Годовой минимум может отличаться от помесячных целей.</p>`;
 }
+
+let manual=false,customLoss=null,sensitivity=4;
+const tariffAvg=()=>yearsData[2027].reduce((a,v,i)=>a+(v.g-v.actualG)*data.tariff[i],0)/left();
+const modelLoss=(price,base)=>Math.min(100,Math.max(0,100*(price/base-1)*(sensitivity/10)));
 function risk(){
  if(!left())return section('Риск повышения','2027 год закрыт. Доступны итоговые показатели по факту.')+`<button data-tab="budget">К итогам года</button>`;
  const def=goal(plan());
  const ctl=(id,title,min,max,step,v,u)=>`<div class="control"><div class="row"><label for="${id}">${title}</label><span class="nowrap"><input type="number" inputmode="decimal" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"> ${u}</span></div><input aria-label="${title}" type="range" min="${min}" max="${max}" step="${step}" id="${id}Slider" value="${v}"></div>`;
- return section('Когда повышение чека перестанет работать','Меняйте чек и дополнительную потерю гостей. Уже состоявшиеся посещения сохраняются.',`<button id="reset" class="reset">Сбросить сценарий</button>`)+
- `<div class="grid"><section class="box">${ctl('price','Средний чек',1,Math.max(5000,def+750),1,scenario??Math.max(1,def),'₽')}${ctl('loss','Потеря сверх прогноза',0,100,.1,loss,'%')}<div class="note">Начальный сценарий проверяет снижение потока на 5%. Это условие расчёта. Фактическая реакция на цену пока неизвестна.</div></section><section id="outcome" class="box result" aria-live="polite"></section></div>
+ return section('Когда повышение чека перестанет работать','Меняйте чек. Расчётная потеря гостей зависит от роста относительно тарифной базы.',`<button id="reset" class="reset">Сбросить сценарий</button>`)+
+ `<div class="grid"><section class="box knobs">
+ ${ctl('price','Средний чек',1,Math.max(5000,def+750,scenario||0),1,scenario??Math.max(1,def),'₽')}
+ <div id="basis" class="note"></div>
+ <div class="row loss-mode"><label class="tick"><input id="manual" type="checkbox" ${manual?'checked':''}><span>Свой процент потери</span></label><span class="tag" id="mode"></span></div>
+ ${ctl('loss','Потеря сверх прогноза',0,100,0.01,customLoss??0,'%')}
+ <div id="response">${ctl('sensitivity','Потеря гостей на каждые +10% к чеку',0,15,.1,sensitivity,'%')}</div>
+ <div id="rule" class="note"></div></section>
+ <section class="box result"><div id="outcome" aria-live="polite"></div><div id="curve"></div><div id="finding"></div></section></div>
  <div id="margins" class="space"></div><div class="space" id="matrix"></div>
- <p class="note">Выберите ячейку, чтобы применить сценарий. Суммы в млн ₽. Цвет показывает, достигается ли годовая цель. Снижение применяется только к оставшемуся прогнозу.</p>`
+ <p class="note">Выбор ячейки включает «Свой процент потери» и фиксирует выбранный сценарий. Суммы в млн ₽. Потеря относится только к оставшимся посещениям.</p>`
 }
 function riskBind(){
- const set=(id,v)=>{if(id==='price')scenario=v;else loss=v};
- for(const id of ['price','loss']){
+ const set=(id,v)=>{if(id==='price')scenario=v;else if(id==='sensitivity')sensitivity=v;else customLoss=v};
+ for(const id of ['price','loss','sensitivity']){
   const inp=$('#'+id),sl=$('#'+id+'Slider');
   sl.oninput=()=>{inp.value=sl.value;set(id,+sl.value);riskOutput()};
   inp.oninput=()=>{if(inp.value!==''&&inp.validity.valid){sl.value=inp.value;set(id,+inp.value);riskOutput()}};
   inp.onchange=()=>{inp.value=sl.value};
  }
- $('#reset').onclick=()=>{loss=5;scenario=null;render()};riskOutput();
+ $('#manual').onchange=e=>{
+  manual=e.currentTarget.checked;
+  if(manual&&customLoss===null)customLoss=+$('#loss').value;
+  riskOutput();
+ };
+ $('#reset').onclick=()=>{manual=false;customLoss=null;sensitivity=4;scenario=null;render()};
+ riskOutput();
+}
+function demandCurve(price,base,n){
+ const q=A[2027],rest=left(),cap=+$('#price').max;
+ const visitors=v=>manual?n:Math.round(rest*(1-modelLoss(v,base)/100));
+ const revenue=v=>q.actualR+v*visitors(v);
+ const k=sensitivity/10, peak=manual||k===0?Infinity:Math.max(base,base*(1+k)/(2*k));
+ const high=Math.min(cap,peak);
+ let first=0;
+ // Find the first whole-ruble check meeting plan at the modelled demand.
+ if(q.actualR<plan())for(let j=Math.max(1,goal(plan()));j<=Math.min(cap,Math.ceil(high)+1);j++){
+   if(revenue(j)>=plan()){first=j;break}
+ }
+ const low=Math.min(price,Math.max(1,Math.floor(base*.7)),first||Infinity);
+ const xs=Array.from({length:101},(_,i)=>low+(cap-low)*i/100).concat([price,base,high]).filter(v=>v>=low&&v<=cap).sort((a,b)=>a-b);
+ const vals=xs.map(revenue),lo=Math.min(...vals,plan())*.965,hi=Math.max(...vals,plan())*1.04;
+ const x=v=>7+(v-low)/(cap-low)*486,y=v=>85-(v-lo)/(hi-lo||1)*73;
+ const points=xs.map((v,i)=>x(v)+','+y(vals[i])).join(' ');
+ $('#curve').innerHTML=`<div class="row"><small>Выручка при изменении чека</small><small class="gold">— — Бюджет</small></div>
+ <svg viewBox="0 0 500 110" width="100%" role="img" aria-label="Зависимость выручки от чека. Выбранный чек ${f(price)} рублей, выручка ${money(revenue(price))}.">
+ <path d="M7 ${y(plan())}H493" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+ <polyline points="${points}" fill="none" stroke="var(--mint)" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M${x(price)} ${y(revenue(price))}V90" stroke="var(--muted)" stroke-dasharray="3 3"/>
+ <circle cx="${x(price)}" cy="${y(revenue(price))}" r="5.2" stroke="var(--surface)" stroke-width="2" fill="var(--gold)"/>
+ <g fill="var(--muted)" font-size="12"><text x="7" y="106">${rub(low)}</text><text x="493" y="106" text-anchor="end">${rub(cap)}</text></g>
+ ${x(price)>90&&x(price)<410?`<text x="${x(price)}" y="106" fill="var(--gold)" text-anchor="middle" font-size="12">${rub(price)}</text>`:''}</svg>`;
+ const at=first?`<button class="plain" data-aim="${first}">${rub(first)} ↗</button>`:'';
+ let msg=q.actualR>=plan()?'Бюджет уже выполнен.':first?`При этих условиях первый чек, который даёт план, — ${at}.`:`При чеке до ${rub(cap)} бюджет недостижим.`;
+ if(!manual&&peak<cap)msg+=` После <b>${rub(peak)}</b> выручка по модели снижается.`;
+ $('#finding').innerHTML=msg;
 }
 function riskOutput(){
- const q=A[2027],rest=left(),n=Math.round(rest*(1-loss/100)),p=scenario??Math.max(1,goal(plan())),y=q.actualR+p*n,target=ceil(plan()-q.actualR,n),delta=y-plan();
- const tariffRevenue=q.actualR+yearsData[2027].reduce((v,a,i)=>v+(a.g-a.actualG)*data.tariff[i],0);
+ const q=A[2027],rest=left(),p=scenario??Math.max(1,goal(plan())),base=tariffAvg();
+ loss=manual?(customLoss??0):modelLoss(p,base);
+ const n=Math.round(rest*(1-loss/100)),y=q.actualR+p*n,target=ceil(plan()-q.actualR,n),delta=y-plan();
+ const tariffRevenue=q.actualR+rest*base;
+ $('#basis').innerHTML=`База по тарифам <b>${rub(base)}</b> · чек к базе <b class="gold">${pct(p/base-1,1,true)}</b>`;
+ $('#mode').textContent=manual?'Вручную':'Автоматически';
+ $('#mode').className='tag '+(manual?'gold':'up');
+ for(const id of ['#loss','#lossSlider']){
+  const field=$(id);field.disabled=!manual;
+  if(!manual||field!==document.activeElement)field.value=String(+loss.toFixed(2));
+ }
+ $('#response').hidden=manual;
+ $('#rule').textContent=manual?'Потеря зафиксирована. Снимите галочку, чтобы снова связать её с чеком.':'Сценарий из калькулятора Уктуса. До базового чека дополнительная потеря равна нулю. Чувствительность можно менять, фактическая реакция пока неизвестна.';
  function verdict(v){return v>=plan()?'pass':v>=keep()?'hold':'fail'}
- const statement=y>=plan()?'Годовой бюджет выполнен.':y>=keep()?'Выручку 2026 года удастся сохранить. До бюджета остаётся разрыв.':y>=tariffRevenue?'Выручка ниже уровня 2026 года, но выше сценария без повышения.':'Потеря гостей перекрывает эффект повышения чека.';
- $('#outcome').innerHTML=`<div class="row"><div><div class="muted">Выручка за год</div><div class="fig">${money(y)}</div></div><span class="tag ${cls(delta)}">${sig(delta,money)} к плану</span></div><p>${statement}</p><hr><div class="row"><div><small>Визитов за год</small><h2>${f(q.actualG+n)}</h2></div><div><small>Нужный чек для плана</small><h2 class="gold">${target===null&&q.actualR<plan()?'Недостижимо':rub(target)}</h2></div></div>`;
+ const statement=y>=plan()?'Годовой бюджет выполнен.':y>=keep()?'Выручку 2026 года удастся сохранить. До бюджета остаётся разрыв.':y>=tariffRevenue?'Выручка ниже уровня 2026 года, но выше сценария без повышения.':'Выручка ниже, чем при сохранении базового чека и всего прогнозного потока.';
+ $('#outcome').innerHTML=`<div class="row"><div><div class="muted">Выручка за год</div><div class="fig">${money(y)}</div></div><span class="tag ${cls(delta)}">${sig(delta,money)} к плану</span></div><p>${statement}</p><div class="row impact"><div><small>Визитов за год</small><h2>${f(q.actualG+n)}</h2></div><div><small>Потеря визитов</small><h2 class="red">${f(rest-n)}</h2></div><div><small>Выполнение плана</small><h2>${pct(y/plan())}</h2></div></div>`;
+ demandCurve(p,base,n);
  const lines=[['Бюджет 2027',plan()],['Выручка 2026',keep()],['Без повышения чека¹',tariffRevenue]];
  $('#margins').innerHTML=boxTable(row(['Ориентир','Выручка, млн ₽','Минимум визитов за год','Запас визитов','Запас, %','Разница, млн ₽'],'th'),lines.map(([label,v])=>{
  const min=ceil(v-q.actualR,p),pad=rest-min;
@@ -177,7 +237,7 @@ function riskOutput(){
  const prices=[...new Set([Math.round((tariffRevenue-q.actualR)/rest),goal(keep()),goal(plan()),2300,2400,2500,2600,p].filter(v=>v>0))].sort((a,b)=>a-b);
  const losses=[...new Set([0,1,3,5,10,15,20,loss])].sort((a,b)=>a-b);
  $('#matrix').innerHTML=boxTable(row(['Потеря','Гости за год','Чек для плана',...prices.map(v=>rub(v))],'th'),losses.map(d=>{
- const ng=Math.round(rest*(1-d/100));return `<tr><td>${pct(d/100,d%1?1:0)}</td><td>${f(ng+q.actualG)}</td><td>${rub(ceil(plan()-q.actualR,ng))}</td>`+prices.map(pr=>{const revenue=ng*pr+q.actualR;return `<td class="${verdict(revenue)} ${d===loss&&pr===p?'pick':''}"><button data-price="${pr}" data-loss="${d}" aria-label="Чек ${pr}, потеря ${d} процентов">${mil(revenue)}</button></td>`}).join('')+'</tr>'
+ const ng=Math.round(rest*(1-d/100));return `<tr><td>${pct(d/100,d%1?2:0)}</td><td>${f(ng+q.actualG)}</td><td>${rub(ceil(plan()-q.actualR,ng))}</td>`+prices.map(pr=>{const revenue=ng*pr+q.actualR;return `<td class="${verdict(revenue)} ${d===loss&&pr===p?'pick':''}"><button data-price="${pr}" data-loss="${d}" aria-label="Чек ${pr}, потеря ${d} процентов">${mil(revenue)}</button></td>`}).join('')+'</tr>'
  }).join(''),'heat compact','Выручка при разном среднем чеке, млн ₽')+`<div class="legend"><span class="tag pass">Бюджет выполнен</span><span class="tag hold">Сохранена выручка 2026</span><span class="tag fail">Ниже выручки 2026</span></div>`;
 }
 document.addEventListener('click',e=>{
@@ -186,7 +246,8 @@ document.addEventListener('click',e=>{
  if(d.tab)go(d.tab);
  if(d.mode){mode=d.mode;render()}
  if(d.display){display=d.display;render()}
- if(d.price){scenario=+d.price;loss=+d.loss;render();$('#outcome').scrollIntoView({block:'center',behavior:'smooth'})}
+ if(d.aim){scenario=+d.aim;render()}
+ if(d.price){scenario=+d.price;manual=true;customLoss=+Number(d.loss).toFixed(2);render();$('#outcome').scrollIntoView({block:'center',behavior:'smooth'})}
 });
 $('#refresh').innerHTML=icon('refresh');$('#how').innerHTML=icon('info')+'<span>Как считаем</span>';$('#print').innerHTML=icon('print');
 $('#print').onclick=()=>window.print();$('#how').onclick=$('#foothelp').onclick=()=>$('#method').showModal();
