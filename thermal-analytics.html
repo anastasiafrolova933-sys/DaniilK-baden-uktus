@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#111312">
+<title>Аналитика Термаль 2023–2027 · Уктус</title>
+<link rel="icon" href="apple-touch-icon.png">
+<script src="js/api.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#101211;--surface:#191c1b;--raise:#222624;--line:#323734;--fg:#f4f3ed;--muted:#a6aea9;--gold:#e7bf87;--mint:#76d3bd;--red:#f79c85;--blue:#9bbeea;--amber:#f6cb85;--shade:#131615;--greenbg:#193a32;--redbg:#392624;--goldbg:#3b3222}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit}button,select,summary,input[type=range],a{cursor:pointer}button,select,.btn{border-radius:8px;background:var(--surface);border:1px solid var(--line);padding:8px 13px;transition:background .15s,color .15s}button:hover,select:hover,.btn:hover{background:var(--raise);color:var(--gold)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.6;cursor:progress}a{text-decoration:none;color:var(--gold)}.flex,.row,.tools,nav,.legend,.top,.actions{display:flex;align-items:center;gap:12px}.row,.top{justify-content:space-between}.tools{gap:7px;flex-wrap:wrap}.wrap{max-width:1512px;margin:0 auto;padding:0 clamp(16px,3.8vw,60px)}.top{min-height:64px;border-bottom:1px solid var(--line);font-size:13px}.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:650;letter-spacing:2px;color:var(--gold)}.brand svg{width:37px}.crumb{color:var(--muted);border-left:1px solid var(--line);padding-left:16px;margin-left:6px}.crumb:hover{color:var(--fg)}.tools button,.actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px}.icon{width:17px;height:17px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.status{display:inline-flex;align-items:center;gap:8px;color:var(--muted);margin-right:9px}.dot{background:var(--mint);width:7px;height:7px;border-radius:50%;display:inline-block}.warn .dot{background:var(--amber)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,2.7vw,40px);font-weight:550;letter-spacing:-1.5px;line-height:1.15}h1 span{color:var(--gold);font-weight:400;margin-left:8px;white-space:nowrap}h2{font-size:21px;font-weight:575;letter-spacing:-.4px;line-height:1.25}h3{font-size:16px;font-weight:600}.headline{padding:27px 0 16px}.headline .btn{font-size:13px}.muted,small{color:var(--muted)}small{font-size:12.5px}.kicker{color:var(--gold);letter-spacing:1.65px;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:8px}
+nav{border-bottom:1px solid var(--line);gap:30px;overflow:auto;scrollbar-width:none}nav button{background:transparent!important;position:relative;white-space:nowrap;padding:11px 1px 14px;color:var(--muted);border:0;border-radius:0;font-weight:500;display:flex;align-items:center;gap:8px}nav button.active{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}main{padding:22px 0 12px}.section{margin:0 0 17px}.section p{color:var(--muted);margin-top:5px;font-size:13px}.section span{white-space:nowrap}.box,.stats{border:1px solid var(--line);border-radius:15px;background:var(--surface);min-width:0}.box{padding:20px 22px}.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:hidden}.metric{padding:18px 22px 17px;position:relative;min-width:0}.metric+.metric:before{content:"";position:absolute;left:0;top:17%;height:66%;width:1px;background:var(--line)}.metric>div{color:var(--muted);font-size:13px}.metric strong{display:block;font-weight:550;letter-spacing:-1px;font-size:clamp(23px,2.3vw,34px);line-height:1.22;margin:6px 0;white-space:nowrap}.metric small{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.up,.mint{color:var(--mint)}.down,.red{color:var(--red)}.gold{color:var(--gold)}.tag{display:inline-block;border-radius:5px;font-size:12px;line-height:1.3;font-weight:600;padding:3px 7px;white-space:nowrap}.tag.up,.pass{background:var(--greenbg);color:var(--mint)}.tag.down,.fail{background:var(--redbg);color:var(--red)}.tag.gold,.hold{background:var(--goldbg);color:var(--gold)}.insight{display:flex;gap:11px;align-items:center;padding:13px 3px 17px;font-size:14px;line-height:1.6}.insight .icon{color:var(--gold);height:21px;width:21px}.insight b{color:var(--gold);font-weight:600}.chart{padding:17px 18px 9px}.chart h3 span{font-size:12px;font-weight:400;color:var(--muted);margin-left:5px}.chart .readout{font-size:13px;font-weight:600;min-height:20px}.plot{margin-top:4px;position:relative;outline-offset:0;touch-action:pan-y}.plot svg{display:block;width:100%;height:auto;overflow:visible}.plot text{fill:var(--muted);font-size:11px;font-family:inherit}.plot .ev{fill:var(--gold);font-size:11px;font-weight:600}.plot .rule{stroke:var(--line)}.plot .axis{stroke:var(--line);stroke-dasharray:3 4}.plot .tracker{stroke:var(--muted);stroke-dasharray:3 4}.legend{color:var(--muted);font-size:12px;gap:20px;flex-wrap:wrap;padding:12px 0}.legend>span,.legend label{display:flex;align-items:center;gap:7px}.swatch{width:19px;border-top:2px solid var(--muted);display:inline-block}.swatch.dash{border-top:2px dashed var(--gold)}input[type=checkbox],input[type=range]{accent-color:var(--gold)}.legend input{margin:0}.story{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding:11px 0 0}.story b{font-weight:500;color:var(--gold)}.space{margin-top:22px}.strip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}.strip select{color:var(--fg);font-weight:500;padding:7px 10px}.seg{display:inline-flex;gap:2px;background:var(--shade);padding:3px;border-radius:10px;border:1px solid var(--line)}.seg button{border:0;background:transparent;padding:6px 13px;font-size:13px;color:var(--muted)}.seg .active{color:var(--fg);background:var(--raise);box-shadow:0 1px 3px #0001}
+.tablebox{padding:0;overflow:hidden}.scroll{overflow:auto;max-width:100%;scrollbar-color:var(--line) var(--surface)}table{width:100%;border-spacing:0;border-collapse:separate;white-space:nowrap;font-size:13.5px;text-align:right}th,td{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:400}th{font-size:12px;color:var(--muted);background:var(--raise);font-weight:550;letter-spacing:.05px}th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:var(--surface);z-index:1;font-weight:550}th:first-child{background:var(--raise)}tbody tr:last-child>*{border-bottom:none}tbody tr:hover>*,tbody tr:hover td:first-child{background:var(--raise)}tr.total td,tr.total td:first-child{background:var(--greenbg);font-weight:600}tr.group th{color:var(--gold);text-align:center;border-right:1px solid var(--line)}.sep{border-left:1px solid var(--line)}td .tag{font-size:11px}.tablebox .row{padding:15px 19px}.note{font-size:12.5px;color:var(--muted);margin:10px 0;line-height:1.65}.padded{padding:16px 21px}.right{margin-left:auto}.plain{padding:0;border:none;background:none;color:var(--gold)}.hint{background:var(--goldbg);border-radius:9px;color:var(--gold);margin-top:14px;padding:12px 15px;font-size:13px}.btn:active{transform:translateY(1px)}.compare{font-size:13px;color:var(--muted)}.compare .row{margin-top:12px}.track{height:7px;background:var(--line);margin:6px 0 3px;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--mint);border-radius:inherit}.control input[type=number]{background:var(--shade);width:104px;padding:7px 9px;border-radius:7px;border:1px solid var(--line);font-weight:600;text-align:right;color:var(--gold)}.control input[type=range]{margin:13px 0 6px;width:100%;display:block}.control+.control{margin-top:18px}.control .row{font-weight:500}.fig{font-size:32px;line-height:1.25;font-weight:550;letter-spacing:-1px;margin:5px 0}.result hr{border:0;border-top:1px solid var(--line);margin:16px 0}.result .row{align-items:flex-start}.result h3{margin-bottom:16px}.result .flex{gap:24px}.result p{margin-top:6px}.heat td,.heat th{text-align:center}.heat td.pick{outline:2px solid var(--gold);outline-offset:-3px}.heat td button{border:none;background:none;padding:0;color:inherit;min-width:63px}.heat td{border-right:1px solid var(--surface)}details{padding:12px 0}summary{color:var(--gold)}details p{font-size:13px;color:var(--muted);margin:10px 0 0}footer{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);color:var(--muted);padding:14px 0 74px;margin-top:12px;font-size:12px}dialog{border:1px solid var(--line);color:inherit;background:var(--surface);border-radius:18px;max-width:min(660px,94vw);padding:25px}dialog::backdrop{background:#0009}dialog h3{margin-top:20px;color:var(--gold)}dialog p{margin-top:7px;line-height:1.65;color:var(--muted)}dialog h2{margin-right:20px}.nowrap{white-space:nowrap}.loading{padding:50px 10px;text-align:center}.loading p{margin:15px}.loading button{margin:8px}body:not(.ready) nav,body:not(.ready) .tools,body:not(.ready) footer{display:none}
+@media(min-width:1200px){.compact td,.compact th{padding:9px 13px}.chart{padding:19px 22px 8px}}
+@media(max-width:1050px){.metric{padding:16px}.chart .readout{font-size:12px}.section{align-items:flex-start;flex-wrap:wrap}.headline .tools{display:none}.chart .row{gap:3px;flex-wrap:wrap}.chart h3 span{margin-left:0}.legend{gap:11px}.actions{gap:5px}.hint{margin-top:9px}}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(3):before{display:none}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metric strong{font-size:26px}.tools button span{display:none}.actions button span{display:none}.brand{font-size:11px;letter-spacing:1.5px}.actions{font-size:12px}.headline{padding-top:21px}nav{gap:20px}.row.section{gap:10px}.section h2{font-size:19px}.chart{padding:15px 17px 6px}.plot svg{max-height:300px}.insight{align-items:flex-start}.insight .icon{margin-top:3px}.section .strip{gap:6px}.section p{font-size:12px}.control+.control{margin-top:12px}main{padding-top:17px}.result .flex{flex-wrap:wrap;gap:13px}.top .crumb{margin:0;padding-left:9px}.box:not(.tablebox){padding:15px}th,td{padding:9px 12px}}
+@media(max-width:550px){.wrap{padding:0 14px}.top{min-height:55px;gap:4px}.brand{gap:5px;font-size:0}.brand svg{width:32px}.crumb{white-space:nowrap}.tools{gap:5px}.top .tools button{padding:6px 8px;min-height:32px}.status{font-size:11px;gap:5px;margin-right:2px}.headline{padding:17px 0 9px}h1{font-size:25px;letter-spacing:-.8px}h1 span{font-size:18px;display:inline;margin-left:4px}.kicker{font-size:10px;margin-bottom:6px}.metric{padding:13px 12px}.metric>div{font-size:12px}.metric strong{font-size:22px}.metric small{font-size:11px;gap:4px}.tag{font-size:11px;padding:3px 5px}nav{gap:16px}nav button{padding:9px 0 11px;font-size:13px}nav .icon{display:none}.legend{font-size:11px;padding:9px 0}.plot{margin-top:8px}.box.chart{padding:12px 10px 5px}.story{display:grid;grid-template-columns:1fr;gap:6px}.insight{font-size:13px;line-height:1.48}.insight .icon{display:none}.chart h3{font-size:14px}.chart .row{padding:0 3px}.strip select{padding:6px 8px}.tablebox .row{padding:13px}.scroll table{font-size:12.5px}.scroll th,.scroll td{padding:10px}.fig{font-size:26px}.result .flex>div{flex:1}.section p{line-height:1.4}.result .row{gap:5px}.top .flex{gap:6px}.space{margin-top:16px}}
+@media(max-width:550px){.top .tools{flex-wrap:nowrap;gap:3px}.brand{gap:0;letter-spacing:0}.top .crumb{margin:0;padding-left:6px}.top .status{font-size:11px;gap:4px}.top button#print{display:none}.top .flex{gap:6px}.metric>div{line-height:1.28}.plot .ev{font-size:10px}.story{gap:4px 8px}.plot{min-height:180px}.chart .readout{font-size:11px}.tablebox .scroll{scrollbar-width:thin}}@media(max-width:390px){.brand{display:none}.top .crumb{border:none;padding-left:0}.metric strong{font-size:20px}nav{gap:12px}nav button{font-size:12px}}@media print{ :root{color-scheme:light;--surface:white;--fg:#142d2b;--muted:#435451;--gold:#925314;--line:#d6e0dd;--bg:white;--raise:#eff4f1;--mint:#096f61;--red:#ad3b23;--blue:#24568a;--shade:white;--greenbg:#e3f3ed;--redbg:#f7e4df;--goldbg:#fff0d7}*{print-color-adjust:exact}body{zoom:.75}.wrap{padding:0}.tools button,.crumb,nav,.strip,.legend label,footer,.plain,.headline .tools,details,button.reset{display:none}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.metric{padding:12px}.scroll{overflow:visible}.box{break-inside:avoid}th,td{padding:6px 7px!important;font-size:12px}.top{min-height:36px}.headline{padding:12px 0 4px}h1{font-size:26px}.box.chart{padding:11px}.chart svg{max-height:215px}.space{margin-top:12px}section{break-inside:avoid}@page{size:A3 landscape;margin:10mm}}
+</style></head>
+<body><div class="wrap">
+<header><div class="top"><div class="flex"><a href="reports.html" class="brand" aria-label="Портал отчётов"><svg viewBox="0 0 42 32" width="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 15Q7 11 12 15T21 15T30 15T39 15M3 22Q7 18 12 22T21 22T30 22T39 22M3 29Q7 25 12 29T21 29T30 29T39 29M14 8a7 7 0 0 1 14 0"/></svg>БАДЕН · УКТУС</a><a href="reports.html" class="crumb">← Отчёты</a></div>
+<div class="tools"><span id="status" class="status" aria-live="polite"></span><button id="refresh" title="Обновить данные" aria-label="Обновить данные"></button><button id="how" title="Как считаем" aria-label="Как считаем"></button><button id="print" title="Печать" aria-label="Печать"></button></div></div>
+<div class="row headline"><h1>Аналитика Термаль <span>2023–2027</span></h1><div class="tools"><a class="btn" href="sales.html">Продажи ↗</a></div></div>
+<nav aria-label="Разделы аналитики"></nav></header>
+<div id="notice" role="status"></div><main id="main"><div class="loading">Загружаем сводку…</div></main>
+<footer><span id="source"></span><button class="plain" id="foothelp">Методика и источники ↗</button></footer>
+</div><dialog id="method"><div class="row"><h2>Как читать отчёт</h2><button aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button></div>
+<h3>Что считаем</h3><p>Один гость в отчёте — одно посещение, включая бесплатные. Средний чек равен выручке от услуг Термаль за период, делённой на все посещения за тот же период. Для года используем годовые суммы.</p>
+<h3>Где заканчивается факт</h3><p>До ноября 2026 года включительно используем согласованные месяцы из отчёта «Уктус». С декабря берём закрытые дни из <a href="sales.html">«Продаж»</a> по Уктусу. Выручка и гости Термаль должны быть заполнены за один день. Поступления БДДС могут относиться к другому периоду. Пустые даты не считаем нулевыми продажами.</p>
+<p>Оценка декабря 2026 года опирается на согласованный прогноз. На оставшиеся дни распределяем ожидаемые посещения по дневным весам из «Прогноза» и применяем расчётный чек каждого дня. При загрузке факта заменяем только соответствующие даты.</p>
+<h3>Бюджет 2027</h3><p>Источник плана — БДР «Уктус БЮДЖЕТ 2027», статья 1.1.1 «Доходы от услуг термального комплекса». По гостям к факту прибавляем прогноз оставшихся дней пропорционально их доле в месяце. Выручка 2027 на обзорных графиках — бюджет. Фактические продажи 2027 показаны отдельно в «Бюджете».</p>
+<p>Минимальный чек на остаток периода равен сумме, которую ещё нужно получить, делённой на ожидаемые посещения без фактических дней. Округляем вверх до рубля. База по тарифам учитывает прайс на 1–10 января и расчётные чеки остальных дней из исходной модели.</p>
+<h3>Внешние события</h3><p><a href="https://www.kommersant.ru/doc/6508404" target="_blank" rel="noopener">«ЮГА» · 12.02.2024</a><br><a href="https://baden-development.ru/news/v-syserti-otkrylas-fabrika-otdyxa" target="_blank" rel="noopener">«Фабрика отдыха» в Сысерти · 28.12.2024, техническое открытие</a><br><a href="https://baden-development.ru/news/v-ekaterinburge-otkrylsia-akvatermalnyi-kompleks-badenlend" target="_blank" rel="noopener">«Баденленд» в «Комсомолле» · 24.01.2026</a></p><p>Летом возможна конкуренция со стороны <a href="https://www.kommersant.ru/doc/8779437" target="_blank" rel="noopener">«Шарташ Пляжа»</a> и <a href="https://cubacuba.ru/services/plyazh" target="_blank" rel="noopener">«Куба Бич»</a>. Отметки на графиках дают контекст, сами по себе они не доказывают влияние на поток.</p></dialog>
+<script>
+'use strict';
+
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const icons={refresh:'M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 15 3M19 16a8 8 0 0 1-15-3',info:'M12 16v-5m0-4h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z',overview:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z',months:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 10v11m6-11v11',budget:'M4 19V5h16v14zM4 10h16M8 15h3',risk:'M3 6h7m4 0h7M3 17h12m4 0h2M10 4h4v4h-4zM15 15h4v4h-4z',trend:'M3 18l7-7 4 4 7-9m-6 0h6v6'};
+const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+const tabs={overview:'Обзор',months:'По месяцам',budget:'Бюджет 2027',risk:'Риск повышения'};
+const months='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' '),years=[2023,2024,2025,2026,2027];
+const f=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/-/g,'−').replace(/^(−?\d)(\d{3})(?=,|$)/,'$1\u00a0$2'):'—';
+const pct=(n,d=1,sign=false)=>Number.isFinite(n)?(sign&&n>0?'+':'')+f(n*100,d)+'%':'—',rub=n=>Number.isFinite(n)?f(n)+' ₽':'—',mil=(n,d=2)=>Number.isFinite(n)?f(n/1e6,d):'—',money=(n,d=2)=>Number.isFinite(n)?mil(n,d)+' млн ₽':'—';
+const sig=(n,cb=f)=>Number.isFinite(n)?(n>0?'+':'')+cb(n):'—',cls=n=>n>0?'up':n<0?'down':'',change=n=>`<span class="${cls(n)}">${pct(n,1,true)}</span>`;
+const rate=(a,b)=>b>0?a/b-1:null,ceil=(a,b)=>b>0?Math.ceil(Math.max(0,a)/b):null;
+const sum=(list,k)=>list.reduce((n,r)=>n+r[k],0),agg=arr=>Object.fromEntries(['g','r','count','days','actualG','actualR'].map(k=>[k,sum(arr,k)]));
+const tag=n=>`<span class="tag ${cls(n)}">${pct(n,1,true)}</span>`,check=v=>v.r/v.g;
+const metric=(label,val,desc='',c='')=>`<div class="metric"><div>${label}</div><strong class="${c}">${val}</strong><small>${desc}</small></div>`;
+const insight=t=>`<div class="insight">${icon('trend')}<div>${t}</div></div>`;
+const dateRu=iso=>iso.split('-').reverse().join('.');
+const section=(h,p='',r='')=>`<div class="row section"><div><h2>${h}</h2>${p?'<p>'+p+'</p>':''}</div>${r}</div>`;
+const boxTable=(head,body,cls='',title='')=>`<section class="box tablebox ${cls}">${title?'<div class="row"><h3>'+title+'</h3></div>':''}<div class="scroll" tabindex="0"><table><thead>${head}</thead><tbody>${body}</tbody></table></div></section>`;
+const row=(labels,el='td',style='')=>`<tr class="${style}">${labels.map(t=>'<'+el+'>'+t+'</'+el+'>').join('')}</tr>`;
+const options=(id,list,val,label)=>`<select aria-label="${label}" id="${id}">${list.map(k=>`<option ${k===val?'selected':''}>${k}</option>`).join('')}</select>`;
+const choose=(id,items,val)=>`<div class="seg">${Object.entries(items).map(([v,t])=>`<button data-${id}="${v}" class="${val===v?'active':''}" aria-pressed="${val===v}">${t}</button>`).join('')}</div>`;
+let data,yearsData,A,tariff,scenario=null,loss=5,baseYear=2023,endYear=2026,mode='pair',display='value',markers=true,summer=false,loading=false;
+const curTab=()=>Object.hasOwn(tabs,location.hash.slice(1))?location.hash.slice(1):'overview';
+const go=t=>{if(t!==curTab())location.hash=t;else render()};
+const main=$('main'),nav=$('nav');
+function render(){
+ if(!data)return;
+ const t=curTab();
+ nav.innerHTML=Object.entries(tabs).map(([k,l])=>`<button data-tab="${k}" class="${k===t?'active':''}" ${k===t?'aria-current="page"':''}>${icon(k)}${l}</button>`).join('');
+ main.innerHTML=({overview,months:monthly,budget,risk})[t]();
+ if(t==='overview'){plotAll();$('#from').onchange=e=>{baseYear=+e.target.value;render()};$('#to').onchange=e=>{endYear=+e.target.value;if(baseYear>=endYear)baseYear=endYear-1;render()};
+ $('#events').onchange=e=>{markers=e.target.checked;plotAll()};$('#summer').onchange=e=>{summer=e.target.checked;plotAll()}}
+ if(t==='risk')riskBind();
+}
+function state(y){const a=A[y];return y===2027?(a.count?'Факт и план':'Прогноз и бюджет'):a.count===a.days?'Факт':'Оценка'}
+function overview(){
+ const a=A[endYear],b=A[baseYear],g=a.g-b.g,r=a.r-b.r,impact=g*check(b),comp=r-impact;
+ const controls=`<div class="strip">Сравнить ${options('to',years.slice(1,4),endYear,'Отчётный год')} с ${options('from',years.filter(y=>y<endYear),baseYear,'Базовый год')}</div>`;
+ const message=impact<0&&comp>0?`Рост чека компенсировал <b>${pct(-comp/impact,0)}</b> потерь от снижения потока. При прежнем чеке выручка снизилась бы на <b>${money(-impact)}</b>. Рост чека добавил <b>${money(comp)}</b>.`:`Вклад изменения потока <b>${sig(impact,money)}</b>, вклад изменения чека <b>${sig(comp,money)}</b>.`;
+ return section('Что изменилось с '+baseYear+' по '+endYear+' год',state(endYear)==='Факт'?'Завершённые годы.':'За весь год. Декабрь 2026 года включает прогноз на незакрытые дни.',controls)+
+ `<div class="stats">${metric('Посещения',f(a.g),tag(rate(a.g,b.g))+' '+sig(g)+' визитов') }${metric('Выручка',money(a.r),tag(rate(a.r,b.r))+' '+sig(r,money))}${metric('Средний чек',rub(check(a)),tag(rate(check(a),check(b)))+' '+sig(check(a)-check(b),rub))}${metric('Сохранено выручки',pct(a.r/b.r),'от уровня '+baseYear+' года','gold')}</div>${insight(message)}
+ <div class="grid">${['Гостепоток','Выручка'].map((v,i)=>`<article class="box chart"><div class="row"><h3>${v} <span>${i?'млн ₽':'тыс. посещений'}</span></h3><span class="readout ${i?'gold':'mint'}" id="read${i}"></span></div><div class="plot" tabindex="0" role="group" aria-label="${v} по месяцам. Для просмотра используйте стрелки" id="plot${i}"></div></article>`).join('')}</div>
+ <div class="legend"><span><i class="swatch"></i>Факт</span><span><i class="swatch dash"></i>Оценка и прогноз гостей · бюджет выручки 2027</span><label><input id="events" type="checkbox" ${markers?'checked':''}>Открытия</label><label><input id="summer" type="checkbox" ${summer?'checked':''}>Летние месяцы</label></div>
+ <div class="story" id="story"><span><b>12.02.2024</b> · ЮГА</span><span><b>28.12.2024</b> · Сысерть, техническое открытие</span><span><b>24.01.2026</b> · Баденленд в «Комсомолле»</span><span id="season">Летние площадки · Шарташ и Куба Бич</span></div>
+ <div class="space">${boxTable(row(['Год','Посещения','К пред. году','Выручка, млн ₽','К пред. году','Чек, ₽','К пред. году','Статус'],'th'),years.map(y=>{const q=A[y],p=A[y-1];return row([y,f(q.g),p?change(rate(q.g,p.g)):'—',mil(q.r),p?change(rate(q.r,p.r)):'—',rub(check(q)),p?change(rate(check(q),check(p))):'—',y===2027?'Поток / бюджет':state(y)],'td',y===endYear?'total':'')}).join(''),'compact','По годам')}</div><div class="insight"><div>При ожидаемом потоке <b>${f(A[2027].g)}</b> посещений средний чек для бюджета 2027 года — <b>${rub(ceil(A[2027].r,A[2027].g))}</b>. <button class="plain" data-tab="budget">Расчёт по месяцам →</button></div></div>`
+}
+const seriesEvents=[[13,'ЮГА'],[23,'Сысерть'],[36,'Баденленд']];
+function plotAll(){
+ if(!$('#plot0'))return;
+ const full=years.flatMap(y=>yearsData[y]);
+ const charts=[];
+ for(let i=0;i<2;i++){
+  const el=$('#plot'+i),w=Math.max(300,Math.round(el.clientWidth)),h=w<430?218:240,l=31,b=h-27,t=34,step=(w-l-10)/60;
+  const vals=full.map(q=>i?q.r/1e6:q.g/1000),u=i?20:15,max=Math.max(u*4,Math.ceil(Math.max(...vals)/u)*u);
+  const x=k=>l+(k+.5)*step,y=v=>b-(b-t)*v/max,col=i?'var(--gold)':'var(--mint)';
+  const point=k=>x(k).toFixed(2)+','+y(vals[k]).toFixed(2),path=(a,z)=>'M'+Array.from({length:z-a+1},(_,k)=>point(a+k)).join(' L');
+  let inner='';
+  years.forEach((v,j)=>{if(summer)inner+=`<rect x="${l+(12*j+5)*step}" y="${t-6}" height="${b-t+6}" width="${3*step}" fill="var(--gold)" opacity=".085"/>`;
+    inner+=`<text x="${x(j*12+5.5)}" y="${h-6}" text-anchor="middle">${v}</text>`;
+    if(j)inner+=`<path d="M${l+j*12*step} ${t}V${b}" class="axis"/>`});
+  for(let v=0;v<=max;v+=u)inner+=`<text text-anchor="end" x="${l-7}" y="${y(v)+4}">${v}</text><path d="M${l} ${y(v)}H${w-9}" class="rule"/>`;
+  const isFact=k=>full[k].count===full[k].days&&(!i||k<48);
+  for(let k=1;k<60;k++){let real=isFact(k-1)&&isFact(k);inner+=`<path d="${path(k-1,k)}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" ${real?'':'stroke-dasharray="4 5" opacity=".82"'}/>`}
+  if(markers)for(const [k,name]of seriesEvents)inner+=`<line x1="${x(k)}" x2="${x(k)}" y1="21" y2="${b}" stroke="var(--gold)" stroke-dasharray="3 4" opacity=".46"/><text class="ev" x="${x(k)}" y="13" text-anchor="middle">${name}</text><circle cx="${x(k)}" cy="${y(vals[k])}" r="4.3" fill="var(--gold)" stroke="var(--surface)" stroke-width="2"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}<g class="cursor" visibility="hidden"><path d="M0 ${t-6}V${b}" class="tracker"/><circle r="5" stroke="var(--surface)" stroke-width="2" fill="${col}"/></g></svg>`;
+  charts.push({el,w,l,step,x,y,vals});
+ }
+ let pos=47;
+ function show(k){
+  if(k!==null)pos=Math.min(59,Math.max(0,k));
+  charts.forEach(({el,x,y,vals},i)=>{const a=el.querySelector('.cursor');a.setAttribute('visibility',k===null?'hidden':'visible');a.setAttribute('transform','translate('+x(pos)+' 0)');a.querySelector('circle').setAttribute('cy',y(vals[pos]));
+   const q=full[pos],z=pos>=48&&i?' · план':q.count<q.days?' · прогноз':'';
+   $('#read'+i).textContent=k===null?'':months[pos%12].slice(0,3)+' '+(23+Math.floor(pos/12))+' · '+(i?money(q.r):f(q.g))+z})
+ }
+ for(const {el,w,l,step} of charts){const move=e=>{const r=el.getBoundingClientRect();show(Math.floor(((e.clientX-r.left)*w/r.width-l)/step))};el.onpointermove=move;el.onpointerdown=move;el.onpointerleave=()=>show(null);el.onfocus=()=>show(pos);el.onblur=()=>show(null);el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}}}
+ $('#story').style.display=markers||summer?'':'none';$$('#story span:not(#season)').forEach(e=>e.hidden=!markers);$('#season').hidden=!summer;
+}
+
+function monthly(){
+ const pair=mode==='pair',keys=pair?['g','r']:['c'],labels={g:'Посещения',r:'Выручка, млн ₽',c:'Средний чек за посещение, ₽'},yrs=display==='rate'?years.slice(1):years;
+ const head=`<tr class="group"><th></th>${keys.map(k=>`<th colspan="${yrs.length}">${labels[k]}</th>`).join('')}</tr>`+row(['Месяц',...keys.flatMap(k=>yrs.map(y=>(display==='rate'?y+' / '+String(y-1).slice(2):y)+(y>=2026?' *':'')))],'th');
+ function line(m){
+  const at=y=>m===12?A[y]:yearsData[y][m];
+  return `<tr class="${m===12?'total':''}"><td>${m===12?'Полный год':months[m]}</td>${keys.map(k=>yrs.map((y,j)=>{
+   const q=at(y),get=v=>k==='c'?check(v):v[k];
+   const amount=k==='r'?mil(get(q)):f(get(q));
+   return `<td class="${j===0?'sep ':''}${y===2027?'gold':q.count<q.days?'mint':''}">${display==='rate'?change(rate(get(q),get(at(y-1)))):amount}</td>`
+  }).join('')).join('')}</tr>`
+ }
+ return section('Сравнение по месяцам','За каждый год показаны все 12 месяцев.',`<div class="strip">${choose('mode',{pair:'Гости и выручка',check:'Чек'},mode)}${choose('display',{value:'Значения',rate:'Год к году'},display)}</div>`)+boxTable(head,Array.from({length:13},(_,i)=>line(i)).join(''),'compact')+`<p class="note">* 2026 · ${state(2026)} за весь год. 2027 · посещения по прогнозу с учётом уже закрытых дней, выручка по бюджету, чек расчётный. Проценты сравнивают одинаковые периоды, итоги рассчитаны из годовых сумм.</p>`;
+}
+const keep=()=>A[2026].r,plan=()=>A[2027].r,left=()=>A[2027].g-A[2027].actualG,goal=v=>ceil(v-A[2027].actualR,left());
+function budget(){
+ const b=A[2027],prev=check(A[2026]),n=left(),k=goal(keep()),p=goal(plan()),partial=b.count>0;
+ const tbase=n?yearsData[2027].reduce((a,v,i)=>a+(v.g-v.actualG)*data.tariff[i],0)/n:0;
+ const delta=x=>x==null?'Дни закрыты':x<=prev?'Повышение не требуется':sig(x-prev,rub)+' · '+pct(rate(x,prev),1,true);
+ const desc=partial?'Факт закрытых дней и прогноз до конца года':'Расчёт на весь 2027 год';
+ const msg=n?`При чеке 2026 года <b>${rub(prev)}</b> выручка составит <b>${money(b.actualR+n*prev)}</b>. ${b.actualR+n*prev<plan()?'До бюджета не хватит <b>'+money(plan()-b.actualR-n*prev)+'</b>.':'Бюджет будет выполнен.'}`:'Год закрыт. В таблице приведён фактический средний чек.';
+ const hd=row(['Месяц','Гости 2027','Чек 2026','Сохранить 2026','План, млн ₽','Факт, млн ₽','Чек для плана','Рост, ₽','Рост, %'],'th');
+ function line(m){
+ const q=m===12?b:yearsData[2027][m],a=m===12?A[2026]:yearsData[2026][m],ng=q.g-q.actualG,baseline=check(a),retain=ceil(a.r-q.actualR,ng),target=ceil(q.r-q.actualR,ng),u=Math.max(0,target-baseline);
+ return row([m===12?'Полный год':months[m],f(q.g),rub(baseline),ng?rub(retain):q.actualR>=a.r?'Да':'Нет',mil(q.r),q.count?mil(q.actualR):'—',ng?'<b class="gold">'+rub(target)+'</b>':'Закрыт',ng?sig(u):'—',ng?pct(u/baseline,1,true):'—'],'td',m===12?'total':'')
+ }
+ return section('Чек для выполнения бюджета','БДР · 1.1.1 «Доходы от услуг термального комплекса»',`<button data-tab="risk">Проверить риск →</button>`)+
+ `<div class="stats">${metric('Гости 2027',f(b.g),'к 2026 году '+tag(rate(b.g,A[2026].g)))}${metric('План выручки',money(b.r),'к 2026 году '+tag(rate(b.r,keep())))}${metric('Сохранить выручку 2026',rub(k),delta(k),'mint')}${metric('Выполнить план 2027',rub(p),delta(p),'gold')}</div>
+ ${insight(msg)}
+ <div class="grid"><section class="box"><div class="row"><h3>Факт 2027</h3><span class="muted">${partial?f(b.count)+' дн.':'Нет закрытых дней'}</span></div>
+ <div class="compare">${[['Выручка',b.actualR,b.r,money],['Посещения',b.actualG,data.base.reduce((z,a)=>z+a[0],0),f]].map(([label,v,d,format])=>`<div class="row"><span>${label}</span><b>${partial?format(v)+' из '+format(d)+' · '+pct(v/d):'—'}</b></div><div class="track"><div class="bar" style="width:${Math.min(100,v/d*100)}%"></div></div>`).join('')}</div>
+ <p class="note">${partial?'Чек по факту '+rub(b.actualR/b.actualG)+'. Осталось '+f(n)+' посещений по прогнозу.':'По мере поступления продаж здесь появятся факт и выполнение годового плана.'}</p></section>
+ <section class="box"><h3>Что даёт действующий прайс</h3><div class="fig">${n?rub(tbase):'—'}</div><p class="muted">${n?`Базовый чек с учётом новогодних тарифов. ${tbase<p?'Для плана нужно ещё <b class="gold">'+rub(p-tbase)+' ('+pct(p/tbase-1)+')</b> на посещение.':'Базового чека достаточно для плана.'}`:'Все месяцы закрыты.'}</p></section></div>
+ <div class="space">${boxTable(hd,Array.from({length:13},(_,i)=>line(i)).join(''),'compact',desc)}</div>
+ <p class="note">Рост рассчитан к среднему чеку 2026 года за тот же период. Обе цели относятся к оставшимся посещениям. Целевой чек округлён вверх. Если он достигнут, прибавка равна нулю. Годовой минимум может отличаться от помесячных целей.</p>`;
+}
+function risk(){
+ if(!left())return section('Риск повышения','2027 год закрыт. Доступны итоговые показатели по факту.')+`<button data-tab="budget">К итогам года</button>`;
+ const def=goal(plan());
+ const ctl=(id,title,min,max,step,v,u)=>`<div class="control"><div class="row"><label for="${id}">${title}</label><span class="nowrap"><input type="number" inputmode="decimal" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"> ${u}</span></div><input aria-label="${title}" type="range" min="${min}" max="${max}" step="${step}" id="${id}Slider" value="${v}"></div>`;
+ return section('Когда повышение чека перестанет работать','Меняйте чек и дополнительную потерю гостей. Уже состоявшиеся посещения сохраняются.',`<button id="reset" class="reset">Сбросить сценарий</button>`)+
+ `<div class="grid"><section class="box">${ctl('price','Средний чек',1,Math.max(5000,def+750),1,scenario??Math.max(1,def),'₽')}${ctl('loss','Потеря сверх прогноза',0,100,.1,loss,'%')}<div class="note">Начальный сценарий проверяет снижение потока на 5%. Это условие расчёта. Фактическая реакция на цену пока неизвестна.</div></section><section id="outcome" class="box result" aria-live="polite"></section></div>
+ <div id="margins" class="space"></div><div class="space" id="matrix"></div>
+ <p class="note">Выберите ячейку, чтобы применить сценарий. Суммы в млн ₽. Цвет показывает, достигается ли годовая цель. Снижение применяется только к оставшемуся прогнозу.</p>`
+}
+function riskBind(){
+ const set=(id,v)=>{if(id==='price')scenario=v;else loss=v};
+ for(const id of ['price','loss']){
+  const inp=$('#'+id),sl=$('#'+id+'Slider');
+  sl.oninput=()=>{inp.value=sl.value;set(id,+sl.value);riskOutput()};
+  inp.oninput=()=>{if(inp.value!==''&&inp.validity.valid){sl.value=inp.value;set(id,+inp.value);riskOutput()}};
+  inp.onchange=()=>{inp.value=sl.value};
+ }
+ $('#reset').onclick=()=>{loss=5;scenario=null;render()};riskOutput();
+}
+function riskOutput(){
+ const q=A[2027],rest=left(),n=Math.round(rest*(1-loss/100)),p=scenario??Math.max(1,goal(plan())),y=q.actualR+p*n,target=ceil(plan()-q.actualR,n),delta=y-plan();
+ const tariffRevenue=q.actualR+yearsData[2027].reduce((v,a,i)=>v+(a.g-a.actualG)*data.tariff[i],0);
+ function verdict(v){return v>=plan()?'pass':v>=keep()?'hold':'fail'}
+ const statement=y>=plan()?'Годовой бюджет выполнен.':y>=keep()?'Выручку 2026 года удастся сохранить. До бюджета остаётся разрыв.':y>=tariffRevenue?'Выручка ниже уровня 2026 года, но выше сценария без повышения.':'Потеря гостей перекрывает эффект повышения чека.';
+ $('#outcome').innerHTML=`<div class="row"><div><div class="muted">Выручка за год</div><div class="fig">${money(y)}</div></div><span class="tag ${cls(delta)}">${sig(delta,money)} к плану</span></div><p>${statement}</p><hr><div class="row"><div><small>Визитов за год</small><h2>${f(q.actualG+n)}</h2></div><div><small>Нужный чек для плана</small><h2 class="gold">${target===null&&q.actualR<plan()?'Недостижимо':rub(target)}</h2></div></div>`;
+ const lines=[['Бюджет 2027',plan()],['Выручка 2026',keep()],['Без повышения чека¹',tariffRevenue]];
+ $('#margins').innerHTML=boxTable(row(['Ориентир','Выручка, млн ₽','Минимум визитов за год','Запас визитов','Запас, %','Разница, млн ₽'],'th'),lines.map(([label,v])=>{
+ const min=ceil(v-q.actualR,p),pad=rest-min;
+ return row([label,mil(v),f(q.actualG+min),`<b class="${cls(pad)}">${f(pad)}</b>`,pct(pad/rest,2),`<span class="${cls(y-v)}">${sig(y-v,mil)}</span>`])}).join(''),'compact','Допустимая потеря гостей при чеке '+rub(p))+`<p class="note">Запас отсчитывается от первоначального прогноза до дополнительного снижения. Минус означает нехватку гостей. ¹ Прогнозный поток при базовых тарифах 2027 года.</p>`;
+ const prices=[...new Set([Math.round((tariffRevenue-q.actualR)/rest),goal(keep()),goal(plan()),2300,2400,2500,2600,p].filter(v=>v>0))].sort((a,b)=>a-b);
+ const losses=[...new Set([0,1,3,5,10,15,20,loss])].sort((a,b)=>a-b);
+ $('#matrix').innerHTML=boxTable(row(['Потеря','Гости за год','Чек для плана',...prices.map(v=>rub(v))],'th'),losses.map(d=>{
+ const ng=Math.round(rest*(1-d/100));return `<tr><td>${pct(d/100,d%1?1:0)}</td><td>${f(ng+q.actualG)}</td><td>${rub(ceil(plan()-q.actualR,ng))}</td>`+prices.map(pr=>{const revenue=ng*pr+q.actualR;return `<td class="${verdict(revenue)} ${d===loss&&pr===p?'pick':''}"><button data-price="${pr}" data-loss="${d}" aria-label="Чек ${pr}, потеря ${d} процентов">${mil(revenue)}</button></td>`}).join('')+'</tr>'
+ }).join(''),'heat compact','Выручка при разном среднем чеке, млн ₽')+`<div class="legend"><span class="tag pass">Бюджет выполнен</span><span class="tag hold">Сохранена выручка 2026</span><span class="tag fail">Ниже выручки 2026</span></div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.tab)go(d.tab);
+ if(d.mode){mode=d.mode;render()}
+ if(d.display){display=d.display;render()}
+ if(d.price){scenario=+d.price;loss=+d.loss;render();$('#outcome').scrollIntoView({block:'center',behavior:'smooth'})}
+});
+$('#refresh').innerHTML=icon('refresh');$('#how').innerHTML=icon('info')+'<span>Как считаем</span>';$('#print').innerHTML=icon('print');
+$('#print').onclick=()=>window.print();$('#how').onclick=$('#foothelp').onclick=()=>$('#method').showModal();
+$('#refresh').onclick=()=>loadReport();
+window.onhashchange=()=>{render();window.scrollTo(0,0);$('nav .active')?.scrollIntoView({inline:'nearest',block:'nearest'})};
+let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(plotAll,120)});
+const clearData=()=>{data=null;A=null;yearsData=null;main.innerHTML='';$('#notice').innerHTML='';$('#source').textContent='';document.body.classList.remove('ready')};
+async function loadReport(){
+ if(loading)return;loading=true;$('#refresh').disabled=true;
+ try{
+  if(!window.BadenAuth)throw new Error('api');
+  await BadenAuth.requireAuth({permission:'sales',verify:false});
+  const obj=await BadenAuth.apiGet('/thermal-analytics');
+  if(!obj||!years.every(y=>obj.years[y]?.length===12&&obj.years[y].every(q=>Number.isFinite(q.g)&&Number.isFinite(q.r)))||!/^\d{4}-\d\d-\d\d$/.test(obj.last))throw new Error('data');
+  data=obj;yearsData=obj.years;A=Object.fromEntries(years.map(y=>[y,agg(yearsData[y])]));
+  document.body.classList.add('ready');
+  const err=data.missing>0;
+  $('#status').className='status'+(err?' warn':'');
+  $('#status').innerHTML='<i class="dot"></i>Факт по '+dateRu(data.last);
+  $('#notice').innerHTML=err?`<div class="hint">В «Продажах» нет полных данных за ${f(data.missing)} дн., начиная с ${dateRu(data.firstMissing)}. Для незакрытых дней оставлен прогноз. Проверьте обе колонки Термаль.</div>`:'';
+  $('#source').textContent='Уктус · Продажи Термаль · БДР 1.1.1 · Проверено '+data.updated.slice(11,16)+' МСК';
+  render()
+ }catch(e){
+  if(e.status===401||e.status===403||['forbidden','not-authenticated'].includes(e.message)){
+   clearData();if(e.status===401){BadenAuth.clearSession();location.replace('login.html?next='+encodeURIComponent(location.pathname))}
+   else if(e.status===403)location.replace('reports.html?forbidden=sales');
+  }else if(data)$('#notice').innerHTML='<div class="hint">Не удалось обновить отчёт. На экране последние загруженные данные.</div>';
+  else main.innerHTML='<div class="loading"><h2>Нет связи с источником данных</h2><p>Проверьте подключение и повторите загрузку.</p><button onclick="location.reload()">Повторить</button> <a href="reports.html">К отчётам</a></div>';
+ }finally{loading=false;$('#refresh').disabled=false}
+}
+setInterval(()=>{if(!document.hidden)loadReport()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadReport()});
+window.addEventListener('pageshow',e=>{if(e.persisted)loadReport()});
+window.addEventListener('pagehide',clearData);
+loadReport();
+</script><script src="js/audit.js"></script>
+</body></html>
