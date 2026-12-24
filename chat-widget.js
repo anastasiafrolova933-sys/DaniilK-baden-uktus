@@ -6,6 +6,8 @@
    ───────────────────────────────────────────────────────────────────────── */
 (function() {
   'use strict';
+  const chatSession = window.BadenAuth && window.BadenAuth.getSession();
+  if (chatSession && chatSession.permissions && chatSession.permissions.ai_chat === false) return;
 
   // ── Конфиг ────────────────────────────────────────────────────────────
   // Сервер чата (cloudflared URL). Меняется при перезапуске тоннеля.

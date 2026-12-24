@@ -4,6 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Обучение спасателей — отчёт</title>
+<script src="js/api.js"></script>
+<script>
+(function () {
+  var session = window.BadenAuth && BadenAuth.getSession();
+  if (session && session.user && session.user.role === 'loyalty_only') {
+    document.documentElement.style.display = 'none';
+    location.replace('reports.html?forbidden=projects');
+  }
+})();
+</script>
 <style>
   :root{
     --bg:#0e0e11; --surface:#17171c; --surface2:#1e1e25; --border:#2a2a33; --border2:#3a3a45;

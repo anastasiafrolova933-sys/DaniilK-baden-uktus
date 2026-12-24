@@ -1218,6 +1218,7 @@
 
   // Страницы, закрытые для текущего юзера — заполняется в showMain() по permissions.
   var LOCKED_HREFS = {};
+  var loyaltyOnly = false;
 
   // Логины с жёстко назначенной версией дизайна (дублирует BADEN_FORCED_UI в <head>):
   // им не показываем ни меню «✦ Дизайн», ни пункты смены версии в палитре ⌘K.
@@ -1232,7 +1233,7 @@
   function renderCmdk(q) {
     var results = document.getElementById('cmdk-results');
     var noUiSwitch = !!forcedUi();
-    var scored = CMDK_ITEMS.filter(function(it){ return !(it.h && LOCKED_HREFS[it.h]); })
+    var scored = CMDK_ITEMS.filter(function(it){ return loyaltyOnly && it.h ? it.h === "loyalty.html" : !(it.h && LOCKED_HREFS[it.h]); })
                             .filter(function(it){ return !(noUiSwitch && it.act && it.act.indexOf('ui:') === 0); })
                             .map(function(it){ return {it: it, s: fuzzy(q, it)}; })
                             .filter(function(x){ return x.s > 0; })
@@ -1358,7 +1359,7 @@
 
     var badge = document.createElement('span');
     badge.className = 'card-lock';
-    badge.textContent = 'Доступ закрыт';
+    badge.textContent = loyaltyOnly ? 'Нет доступа' : 'Доступ закрыт';
 
     var meta = card.querySelector('.card-meta');
     if (meta) {
@@ -1372,6 +1373,7 @@
   }
 
   function showMain(session) {
+    loyaltyOnly = !!(session && session.user && session.user.role === 'loyalty_only');
     // Скрываем оба auth-блока (старый и новый flow вместе уживаются)
     var oldOverlay = document.getElementById('auth-overlay');
     if (oldOverlay) oldOverlay.style.display = 'none';
@@ -1397,7 +1399,9 @@
         var perm = card.getAttribute('data-permission');
         // Только явный false закрывает. Неизвестный ключ = сессия в localStorage старше,
         // чем последний новый permission — не запираем человека до перелогина.
-        if (session.permissions[perm] !== false) return;
+        if (loyaltyOnly) {
+          if (perm === 'loyalty' && session.permissions.loyalty === true) return;
+        } else if (session.permissions[perm] !== false) return;
         var href = card.getAttribute('href');
         if (href) LOCKED_HREFS[href] = 1;   // убираем и из палитры ⌘K
         lockCard(card);
