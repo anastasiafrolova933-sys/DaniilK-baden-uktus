@@ -1194,6 +1194,9 @@
   // Страницы, закрытые для текущего юзера — заполняется в showMain() по permissions.
   var LOCKED_HREFS = {};
   var loyaltyOnly = false;
+  function isPublicWebsite(href) {
+    return href === 'https://danyaklimenko2018c-ops.github.io/uktus-site-v2/';
+  }
 
   // Логины с жёстко назначенной версией дизайна (дублирует BADEN_FORCED_UI в <head>):
   // им не показываем ни меню «✦ Дизайн», ни пункты смены версии в палитре ⌘K.
@@ -1208,7 +1211,7 @@
   function renderCmdk(q) {
     var results = document.getElementById('cmdk-results');
     var noUiSwitch = !!forcedUi();
-    var scored = CMDK_ITEMS.filter(function(it){ return loyaltyOnly && it.h ? it.h === "loyalty.html" : !(it.h && LOCKED_HREFS[it.h]); })
+    var scored = CMDK_ITEMS.filter(function(it){ return loyaltyOnly && it.h ? (it.h === 'loyalty.html' || isPublicWebsite(it.h)) : !(it.h && LOCKED_HREFS[it.h]); })
                             .filter(function(it){ return !(noUiSwitch && it.act && it.act.indexOf('ui:') === 0); })
                             .map(function(it){ return {it: it, s: fuzzy(q, it)}; })
                             .filter(function(x){ return x.s > 0; })
@@ -1375,6 +1378,7 @@
         // Только явный false закрывает. Неизвестный ключ = сессия в localStorage старше,
         // чем последний новый permission — не запираем человека до перелогина.
         if (loyaltyOnly) {
+          if (perm === 'projects' && isPublicWebsite(card.getAttribute('href'))) return;
           if (perm === 'loyalty' && session.permissions.loyalty === true) return;
         } else if (session.permissions[perm] !== false) return;
         var href = card.getAttribute('href');
